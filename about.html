@@ -693,7 +693,7 @@
       <a href="work.html">Projects</a>
       <a href="resume.html">Résumé</a>
       <a href="about.html" class="active">About</a>
-      <a href="#contact" class="sh-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact<span class="caret" aria-hidden="true">▾</span></span></a>
+      <a href="#contact" class="sh-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a>
     </nav>
   </div>
 </header>
@@ -779,7 +779,7 @@
     display:flex; align-items:center; justify-content:space-between;
     font-size:14px; font-weight:700;
   }
-  .yc-chat-header .yc-sub{font-size:11px; font-weight:400; color:#b9c3e0; margin-top:2px;}
+  .yc-chat-header .yc-sub{font-size:11px; font-weight:400; color:#d9cdee; margin-top:2px;}
   .yc-chat-close{cursor:pointer; opacity:.7; font-size:16px; background:none; border:none; color:#fff;}
   .yc-chat-close:hover{opacity:1;}
   .yc-chat-messages{
@@ -972,6 +972,24 @@
     window.addEventListener('scroll', function(){ if(dd.classList.contains('open')) place(); }, {passive:true});
     window.addEventListener('resize', function(){ if(dd.classList.contains('open')) place(); });
   })();
+</script>
+
+<!-- BACK TO TOP (all pages) -->
+<style>
+  #yc-top{position:fixed; right:24px; bottom:24px; z-index:9998; width:44px; height:44px; border-radius:999px;
+    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2; box-shadow:0 8px 24px rgba(26,16,48,.16);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+    opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease, background .15s ease;}
+  #yc-top.visible{opacity:1; visibility:visible; transform:translateY(0);}
+  #yc-top:hover{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+</style>
+<button id="yc-top" type="button" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+<script>
+  (function(){ var t=document.getElementById('yc-top');
+    function u(){ t.classList.toggle('visible', window.scrollY > 400); }
+    window.addEventListener('scroll', u, {passive:true}); u(); })();
 </script>
 </body>
 </html>

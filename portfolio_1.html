@@ -16,8 +16,8 @@
     --faint:#9aa1ab;
     --rule:#e7e9ec;
     --accent:#5b3fd1;
-    --navy:#0c1d4d;
-    --navy-2:#132a63;
+    --navy:#3a2a5c;
+    --navy-2:#1a1030;
     --maxw:980px;
   }
   *{box-sizing:border-box;}
@@ -94,7 +94,7 @@
     color:#fff; border-radius:16px; padding:56px 48px; margin:56px 0;
   }
   .band h2{font-size:30px; font-weight:800; margin:0 0 10px;}
-  .band p{color:#b9c3e0; max-width:560px; margin:0; font-size:15px;}
+  .band p{color:#d9cdee; max-width:560px; margin:0; font-size:15px;}
 
   footer{
     border-top:1px solid var(--rule); margin-top:40px;
@@ -181,6 +181,18 @@
     var i=document.getElementById('pw-input'); if(i) i.focus();
   });
 </script>
+<style>
+  .proj-pager{max-width:980px; margin:56px auto 0; padding:0 24px; box-sizing:border-box;
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+  .proj-pager a{display:block; padding:20px 22px; border:1px solid #e7e9ec; border-radius:12px; text-decoration:none; color:#15171c;
+    transition:border-color .15s ease, background .15s ease;}
+  .proj-pager a:hover{border-color:#c9b8ee; background:#f6f2fc;}
+  .proj-pager a:hover .pp-title{color:#5b3fd1;}
+  .proj-pager .pp-label{display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#9aa1ab; margin-bottom:4px;}
+  .proj-pager .pp-title{display:block; font-size:16px; font-weight:700; line-height:1.35;}
+  .proj-pager .pp-next{text-align:right; grid-column:2;}
+  @media (max-width:600px){ .proj-pager{grid-template-columns:1fr;} .proj-pager .pp-next{grid-column:1;} }
+</style>
 </head>
 <body id="top">
 <div id="pw-gate">
@@ -206,7 +218,7 @@
       <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact<span class="caret" aria-hidden="true">▾</span></span></a></li>
+      <li><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
     </ul>
   </div>
 </nav>
@@ -298,23 +310,16 @@
 
 </div>
 
+<nav class="proj-pager" aria-label="More projects">
+  <a class="pp-prev" href="portfolio_17.html"><span class="pp-label">← Previous</span><span class="pp-title">Next-Gen Renewals Console</span></a>
+  <a class="pp-next" href="portfolio_13.html"><span class="pp-label">Next →</span><span class="pp-title">Smart Security Manager</span></a>
+</nav>
 <footer class="site-footer">
   <span>© 2026 Yoomi Cha</span>
   <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
-<a class="back-to-top" id="back-to-top" href="#top">↑ Back to Top</a>
 
-<script>
-  var backToTop = document.getElementById('back-to-top');
-  window.addEventListener('scroll', function(){
-    if (window.scrollY > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
-    }
-  });
-</script>
 
 
 
@@ -368,6 +373,24 @@
     window.addEventListener('scroll', function(){ if(dd.classList.contains('open')) place(); }, {passive:true});
     window.addEventListener('resize', function(){ if(dd.classList.contains('open')) place(); });
   })();
+</script>
+
+<!-- BACK TO TOP (all pages) -->
+<style>
+  #yc-top{position:fixed; right:24px; bottom:24px; z-index:9998; width:44px; height:44px; border-radius:999px;
+    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2; box-shadow:0 8px 24px rgba(26,16,48,.16);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+    opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease, background .15s ease;}
+  #yc-top.visible{opacity:1; visibility:visible; transform:translateY(0);}
+  #yc-top:hover{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+</style>
+<button id="yc-top" type="button" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+<script>
+  (function(){ var t=document.getElementById('yc-top');
+    function u(){ t.classList.toggle('visible', window.scrollY > 400); }
+    window.addEventListener('scroll', u, {passive:true}); u(); })();
 </script>
 </body>
 </html>
