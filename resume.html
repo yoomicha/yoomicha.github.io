@@ -673,29 +673,80 @@
     animation:twinkle-strong 3.6s ease-in-out infinite;
     animation-delay:1s;
   }
-  @keyframes twinkle-subtle{ 0%,100%{opacity:.65;} 50%{opacity:1;} }
-  @keyframes twinkle-strong{ 0%,100%{opacity:.15;} 50%{opacity:1;} }
+  @keyframes twinkle-subtle{ 0%,100%{opacity:.7;} 50%{opacity:.95;} }
+  @keyframes twinkle-strong{ 0%,100%{opacity:.4;} 50%{opacity:.85;} }
+</style>
+
+<style>
+  /* ---------- Compact site header (shared) ---------- */
+  .site-header{
+    position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%, #3a2a5c 0%, #1a1030 55%, #0d0818 100%);
+    color:#fff; border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .site-header .sh-inner{
+    position:relative; z-index:1;
+    max-width:1000px; margin:0 auto; padding:22px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  }
+  .site-header .sh-name{font-size:20px; font-weight:800; color:#fff; text-decoration:none; border:none; letter-spacing:-0.01em;}
+  .site-header .sh-tag{margin:2px 0 0; font-size:14px; color:#d9cdee; font-weight:500;}
+  .site-header .sh-nav{display:flex; gap:24px; align-items:center;}
+  .site-header .sh-nav a{font-size:14px; font-weight:600; color:#a996c4; text-decoration:none; border:none; padding-bottom:4px;}
+  .site-header .sh-nav a:hover{color:#fff;}
+  .site-header .sh-nav a.active{color:#fff; border-bottom:2px solid #fff;}
+  .site-header .sh-nav a.sh-cta{color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px;}
+  .site-header .sh-nav a.sh-cta:hover{background:rgba(255,255,255,.1);}
+  @media (max-width:600px){ .site-header .sh-nav{gap:16px;} }
+</style>
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
 </style>
 </head>
 <body id="top">
 
-<div class="hero">
+<header class="site-header">
   <div class="star-layer star-static"></div>
   <div class="star-layer star-subtle"></div>
-  <div class="star-layer star-strong"></div>
-  <div class="star-layer star-accent"></div>
-  <h1><a href="index.html">Yoomi Cha</a></h1>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> 10+ years of Product/UX Design experience </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> Simplifying complex enterprise ecosystems into scalable, data-driven  </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> SaaS and AI experiences that drive business growth and user engagement. </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> 💡 Inventor of 9 security-related patents </p>
-    <p class="sub"> Senior Product Designer · Previously at <a href="https://www.cisco.com" target="_blank" rel="noopener">Cisco</a> / Poly / Samsung Techwin</p>
-  <nav class="hero-nav">
-    <a href="work.html">Projects</a>
-    <a href="resume.html" class="active">Résumé</a>
-    <a href="about.html">About</a>
-  </nav>
-</div>
+  <div class="sh-inner">
+    <div>
+      <a class="sh-name" href="index.html">Yoomi Cha</a>
+      <p class="sh-tag">I turn complex B2B workflows into products people trust.</p>
+    </div>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="work.html">Projects</a>
+      <a href="resume.html" class="active">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="#contact" class="sh-cta">Contact</a>
+    </nav>
+  </div>
+</header>
 
 <div class="wrap">
   <div class="resume">
@@ -704,38 +755,14 @@
     <main>
       <p class="eyebrow">Professional Summary</p>
       <p class="desc" style="margin-bottom:14px;">Product/UX designer with 11 years of experience turning ambiguous product challenges into clear, scalable experiences across enterprise SaaS, AI products, embedded hardware, and immersive games. Skilled in end-to-end product design, user research, interaction and visual design, and cross-functional product strategy, with a reputation for simplifying complex systems.</p>
-      <p class="desc" style="margin-bottom:32px;">At Cisco, I designed Renewal Risk, which made an AI risk score trustworthy, launched without enterprise-wide training, and contributed to a 5% increase in ARR. Most recently, I led the team and UI design for an AI-driven VR story game that won Best Storytelling (Visko Prize) at Immerse the Bay 2026. A hands-on builder who prototypes in code with Claude, React, and TypeScript, and a collaborative partner who aligns product, engineering, research, and business stakeholders around user needs.</p>
-      <p class="eyebrow">Selected Projects</p>
-      <div class="exp-entry">
-        <p class="role"><a href="portfolio_yoomi_workspace_password.html" style="color:inherit;"><strong>Advanced AI Revenue Workspace</strong></a> <span class="title">Side Project</span></p>
-        <p class="dates">Design and prototype · 2026 · Figma, Claude, React, TypeScript</p>
-        <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
-          <li>Proposed a unified AI-assisted workspace for New Sales, Renewal Sellers, Customer Success, and their leaders, replacing role-specific consoles with one workflow: SSO or manual login, role selection, role-based home, and customizable layouts.</li>
-          <li>Designed Account, Board (Kanban), and Timeline views that bring assets, customer information, deal history, CPQ, and RFPs into one place, with unified contact management for better deal visibility.</li>
-          <li>Defined where AI works on its own and where people stay involved: AI-drafted RFPs and pitches are reviewed by people (Human-in-the-Loop), while autonomous analysis links to reviewable sources.</li>
-          <li>Introduced reporting with goal tracking and incentive visibility; created the brand identity in light and dark themes and automated WCAG accessibility checks with Claude across design and code.</li>
-          <li>Designed in Figma and built the working prototype with Claude, React, and TypeScript.</li>
-        </ul>
-      </div>
-      <div class="exp-entry">
-        <p class="role"><a href="portfolio_moon.html" style="color:inherit;"><strong>Take Me to the Moon — AI-Driven VR Story Game</strong></a> <span class="title">Project Lead, UI &amp; Visual Designer</span></p>
-        <p class="dates">🏆 Winner, Best Storytelling (Visko Prize) — Immerse the Bay 2026 · Figma, Meta Quest 3, OpenAI API, VLLO</p>
-        <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
-          <li>Started the project and led a 4-person team to build a branching-narrative VR game where an AI agent adapts the story to each player choice and renders it as live immersive video.</li>
-          <li>Designed the UI, reusable components, and background assets, keeping one consistent look across six story scenes.</li>
-          <li>Adapted flat-screen UI for VR, tuning panel size, viewing distance, tilt, and contrast so text stayed readable over live-generated video, and designed layouts for AI-generated text of any length.</li>
-          <li>Produced the demo video and supplied the design source files the team built from.</li>
-        </ul>
-      </div>
-      <hr class="section-divider">
+      <p class="desc" style="margin-bottom:32px;">At Cisco, I designed Renewal Risk, which made an AI risk score trustworthy, launched without enterprise-wide training, and contributed to a 5% increase in renewal ARR in 2024–2025. Most recently, I led the team and UI design for an AI-driven VR story game that won Best Storytelling (Visko Prize) at Immerse the Bay 2026. A hands-on builder who prototypes in code with Claude, React, and TypeScript, and a collaborative partner who aligns product, engineering, research, and business stakeholders around user needs.</p>
       <p class="eyebrow">Experience</p>
       <div class="exp-entry">
         <p class="role"><strong>Cisco / Cisco IT Team</strong> <span class="title">Senior Product Designer</span></p>
         <p class="dates">San Jose, CA · Feb 2022 – Jul 2026</p>
         <p class="desc" style="margin:0 0 10px;">Led enterprise UX strategy and product design across Salesforce Renewals, New Sales, and AI-enabled workflows, simplifying complex systems and structuring scalable information architectures. Partnered with Product, Engineering, Business Operations, and UX Research to shape roadmaps, guide quarterly releases, and align solutions with user needs.</p>
         <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
-          <li>Designed Renewal Risk for 5,000+ sellers and CSMs to identify risk across $200M+ in annual deals; user testing revealed users did not trust the AI risk score, so I redesigned the experience to show the factors and data behind each score.</li>
-          <li>Renewal Risk launched without enterprise-wide training and contributed to a 5% increase in ARR.</li>
+          <li>Redesigned renewal risk insights for 5,000+ sellers managing $200M+ in renewals. Testing showed sellers didn't trust the AI score, so I made each score show its drivers, data source, and next steps; it launched without enterprise-wide training and contributed to a 5% increase in renewal ARR in 2024–2025.</li>
           <li>Positioned customer-information workflows to save up to 20% of user time across 150,000+ annual sales opportunities by helping define an AI product strategy that addressed context switching across 30+ disparate tools.</li>
           <li>Partnered with UX Research to map user journeys, synthesized 100+ AI use cases across 7 affinity themes, facilitated an “Art of the Possible” stakeholder workshop, and developed near-term conversational and long-term dashboard concepts using Human-in-the-Loop and Human-on-the-Loop frameworks.</li>
           <li>Unified account, pipeline, and renewal data into a single dashboard that accelerated access to customer insights and reduced cross-system searching.</li>
@@ -760,10 +787,34 @@
         <p class="dates">Seongnam, Korea · Jan 2011 – Jun 2016</p>
         <p class="desc" style="margin:0 0 10px;">Led UX/GUI design for security-surveillance products and web applications, supporting both current product enhancement and future-state experience strategy.</p>
         <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
+          <li>Invented 9 patented monitoring interactions (US, China, Korea, PCT) while leading UX/GUI for Samsung's security-surveillance software.</li>
           <li>Designed video playback and timeline navigation as my primary focus, creating the screens people use to move through recorded video, find key moments, and review footage efficiently.</li>
           <li>Improved usability and workflow clarity by leading UX/GUI design for Samsung Security Manager and the 4K Fisheye Web Viewer, translating complex monitoring requirements into user-centered interfaces.</li>
           <li>Simplified product discovery and configuration across the Product Selector, Field of View Calculator, and Bandwidth Calculator by introducing three search methods, usage-scenario guidance, and fewer redundant decision steps.</li>
           <li>Helped shape future cloud-based surveillance experiences and flexible information architecture as a selected member of the Vision Task Force.</li>
+        </ul>
+      </div>
+      <hr class="section-divider">
+      <p class="eyebrow">Selected Projects</p>
+      <div class="exp-entry">
+        <p class="role"><a href="portfolio_yoomi_workspace_password.html" style="color:inherit;"><strong>Advanced AI Revenue Workspace</strong></a> <span class="title">Side Project</span></p>
+        <p class="dates">Design and prototype · 2026 · Figma, Claude, React, TypeScript</p>
+        <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
+          <li>Proposed a unified AI-assisted workspace for New Sales, Renewal Sellers, Customer Success, and their leaders, replacing role-specific consoles with one workflow: SSO or manual login, role selection, role-based home, and customizable layouts.</li>
+          <li>Designed Account, Board (Kanban), and Timeline views that bring assets, customer information, deal history, CPQ, and RFPs into one place, with unified contact management for better deal visibility.</li>
+          <li>Defined where AI works on its own and where people stay involved: AI-drafted RFPs and pitches are reviewed by people (Human-in-the-Loop), while autonomous analysis links to reviewable sources.</li>
+          <li>Introduced reporting with goal tracking and incentive visibility; created the brand identity in light and dark themes and automated WCAG accessibility checks with Claude across design and code.</li>
+          <li>Designed in Figma and built the working prototype with Claude, React, and TypeScript.</li>
+        </ul>
+      </div>
+      <div class="exp-entry">
+        <p class="role"><a href="portfolio_moon.html" style="color:inherit;"><strong>Take Me to the Moon — AI-Driven VR Story Game</strong></a> <span class="title">Project Lead, UI &amp; Visual Designer</span></p>
+        <p class="dates">🏆 Winner, Best Storytelling (Visko Prize) — Immerse the Bay 2026 · Figma, Meta Quest 3, OpenAI API, VLLO</p>
+        <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; line-height:1.6;">
+          <li>Started the project and led a 4-person team to build a branching-narrative VR game where an AI agent adapts the story to each player choice and renders it as live immersive video.</li>
+          <li>Designed the UI, reusable components, and background assets, keeping one consistent look across six story scenes.</li>
+          <li>Adapted flat-screen UI for VR, tuning panel size, viewing distance, tilt, and contrast so text stayed readable over live-generated video, and designed layouts for AI-generated text of any length.</li>
+          <li>Produced the demo video and supplied the design source files the team built from.</li>
         </ul>
       </div>
       <hr class="section-divider">
@@ -790,7 +841,7 @@
         </ul>
       </div>
       <hr class="section-divider">
-      <p class="eyebrow">Patents &amp; Recognition</p>
+      <p class="eyebrow" id="patents" style="scroll-margin-top:24px;">Patents &amp; Recognition</p>
       <div class="exp-entry">
         <p class="desc" style="margin:0 0 6px; color:var(--ink);">🏆 Winner, Best Storytelling (Visko Prize) — Immerse the Bay 2026 XR Hackathon · <a href="portfolio_moon.html" style="text-decoration:underline;">Case study</a></p>
         <p class="desc" style="margin:0 0 6px; color:var(--ink);">9 Patents — Security Surveillance Monitoring Systems | Samsung Techwin</p>
@@ -899,10 +950,20 @@
 
 </div>
 
-<footer>
-  <span class="brand">Yoomi Cha</span>
-  <span>yoomi.g.cha@gmail.com</span>
-  <span>2026</span>
+<div class="lets-talk" id="contact">
+  <div class="lt-card">
+    <h2>Let's talk</h2>
+    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
+    <div class="lt-actions">
+      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
+      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
 <a class="back-to-top" id="back-to-top" href="#top">↑ Back to Top</a>
@@ -918,20 +979,36 @@
   });
 </script>
 
+
 <style>
   #yc-chat-launcher{
     position:fixed; bottom:24px; left:24px; z-index:9999;
-    width:56px; height:56px; border-radius:50%;
+    height:48px; padding:0 18px 0 14px; border-radius:999px;
     background:linear-gradient(160deg,#3a2a5c,#1a1030);
-    border:1px solid rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.18);
     box-shadow:0 8px 24px rgba(0,0,0,.35);
-    display:flex; align-items:center; justify-content:center;
+    display:flex; align-items:center; gap:8px;
     cursor:pointer; transition:transform .15s ease;
-    font-size:24px;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:14px; font-weight:600; color:#fff;
   }
-  #yc-chat-launcher:hover{transform:scale(1.06);}
+  #yc-chat-launcher .yc-ico{font-size:20px; line-height:1;}
+  #yc-chat-launcher:hover{transform:translateY(-1px);}
+  @media (max-width:480px){ #yc-chat-launcher .yc-label{display:none;} #yc-chat-launcher{padding:0 14px;} }
+  #yc-chat-hint{
+    position:fixed; bottom:84px; left:24px; z-index:9999;
+    max-width:260px; background:#fff; color:#15171c;
+    border-radius:12px; padding:12px 34px 12px 14px;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:13px; line-height:1.5;
+    box-shadow:0 12px 32px rgba(0,0,0,.25);
+    display:none;
+  }
+  #yc-chat-hint.show{display:block;}
+  #yc-chat-hint::after{content:""; position:absolute; left:28px; bottom:-6px; width:12px; height:12px; background:#fff; transform:rotate(45deg);}
+  #yc-chat-hint button{position:absolute; top:6px; right:8px; background:none; border:none; cursor:pointer; color:#6b7280; font-size:14px;}
   #yc-chat-panel{
-    position:fixed; bottom:92px; left:24px; z-index:9999;
+    position:fixed; bottom:84px; left:24px; z-index:9999;
     width:320px; max-width:calc(100vw - 48px);
     height:420px; max-height:calc(100vh - 140px);
     background:#1a1030;
@@ -951,22 +1028,17 @@
     font-size:14px; font-weight:700;
   }
   .yc-chat-header .yc-sub{font-size:11px; font-weight:400; color:#b9c3e0; margin-top:2px;}
-  .yc-chat-close{cursor:pointer; opacity:.7; font-size:16px;}
+  .yc-chat-close{cursor:pointer; opacity:.7; font-size:16px; background:none; border:none; color:#fff;}
   .yc-chat-close:hover{opacity:1;}
   .yc-chat-messages{
     flex:1; overflow-y:auto; padding:14px 16px;
     display:flex; flex-direction:column; gap:10px;
     background:#201535;
   }
-  .yc-msg{
-    font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px;
-    max-width:86%;
-  }
+  .yc-msg{font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:86%;}
   .yc-msg.yc-bot{background:#332654; color:#e9e4f5; align-self:flex-start; border-bottom-left-radius:3px;}
-  .yc-msg.yc-user{background:var(--accent); color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
-  .yc-quick-replies{
-    display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px;
-  }
+  .yc-msg.yc-user{background:#0c60ff; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+  .yc-quick-replies{display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px; background:#201535;}
   .yc-quick-replies button{
     background:#2a2045; color:#d9cdee; border:1px solid rgba(255,255,255,.12);
     border-radius:20px; padding:6px 12px; font-size:11.5px; cursor:pointer;
@@ -984,33 +1056,34 @@
   }
   .yc-chat-input-row input::placeholder{color:#b8aed0;}
   .yc-chat-input-row button{
-    background:var(--accent); color:#fff; border:none; border-radius:20px;
+    background:#0c60ff; color:#fff; border:none; border-radius:20px;
     padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;
   }
   .yc-chat-input-row button:hover{filter:brightness(1.12);}
 </style>
 
-<div id="yc-chat-launcher" onclick="ycToggleChat()">💬</div>
+<div id="yc-chat-hint" role="status">Hi! I can answer quick questions about Yoomi's projects, patents, or how to reach her.<button type="button" aria-label="Dismiss" onclick="ycHideHint()">✕</button></div>
+<button id="yc-chat-launcher" type="button" onclick="ycToggleChat()" aria-label="Ask about Yoomi's work"><span class="yc-ico" aria-hidden="true">💬</span><span class="yc-label">Ask about my work</span></button>
 
-<div id="yc-chat-panel">
+<div id="yc-chat-panel" role="dialog" aria-label="Ask about Yoomi">
   <div class="yc-chat-header">
     <div>
       Ask about Yoomi
-      <div class="yc-sub">Usually answers in a snap ⚡</div>
+      <div class="yc-sub">Quick answers about her work ⚡</div>
     </div>
-    <span class="yc-chat-close" onclick="ycToggleChat()">✕</span>
+    <button type="button" class="yc-chat-close" onclick="ycToggleChat()" aria-label="Close">✕</button>
   </div>
   <div id="yc-chat-messages" class="yc-chat-messages">
-    <div class="yc-msg yc-bot">Hi! 👋 I can answer quick questions about Yoomi's experience, projects, patents, education, or how to get in touch. Try one of the buttons below, or type your own question.</div>
+    <div class="yc-msg yc-bot">Hi! 👋 Ask about Yoomi's experience, projects, patents, education, or how to get in touch. Try a button below, or type your own question.</div>
   </div>
   <div class="yc-quick-replies">
     <button onclick="ycAsk('experience')">Experience</button>
-    <button onclick="ycAsk('projects')">AI Projects</button>
+    <button onclick="ycAsk('projects')">Projects</button>
     <button onclick="ycAsk('patents')">Patents</button>
     <button onclick="ycAsk('contact')">Contact</button>
   </div>
   <div class="yc-chat-input-row">
-    <input id="yc-chat-input" type="text" placeholder="Ask a question…" onkeydown="if(event.key==='Enter'){ycSubmit();}">
+    <input id="yc-chat-input" type="text" placeholder="Ask a question…" aria-label="Your question" onkeydown="if(event.key==='Enter'){ycSubmit();}">
     <button onclick="ycSubmit()">Send</button>
   </div>
 </div>
@@ -1019,21 +1092,21 @@
 (function(){
   var KB = [
     { keys:['experience','years','background','senior','career','경력','연차','배경'],
-      answer:"Yoomi has 11 years of Product/UX Design experience across Cisco, Poly, and Samsung Techwin, most recently as a Senior Product Designer at Cisco." },
+      answer:"Yoomi has 10+ years of Product/UX design experience. Most recently she was a Senior Product Designer at Cisco (2022–2026); before that she designed at Poly and Samsung Techwin." },
     { keys:['project','projects','ai','portfolio','work','작업','프로젝트','포트폴리오'],
-      answer:"A few highlights: Take Me to the Moon, an AI-directed VR story game that won Best Storytelling (Visko Prize) at Immerse the Bay 2026; the Advanced AI Revenue Workspace; Salesforce Renewal Risk 2.0, Sales AI Assistant Proposal, SFDC Renewals AI Support (C360/O360), and a Security MFA Bypass Request redesign — all at Cisco. Check the Projects page for the full case studies!" },
+      answer:"Start with Renewal Risk 2.0 and the Sales AI Assistant, both at Cisco. Also worth a look: the AI Revenue Workspace (a side project that extends her Cisco Sales AI work), the C360/O360 AI Assistant, the MFA Bypass Request redesign, and Take Me to the Moon, the VR story game that won Best Storytelling at Immerse the Bay 2026." },
     { keys:['patent','patents','특허'],
-      answer:"Yoomi holds 9 security-related patents in Security Surveillance Monitoring Systems from her time at Samsung Techwin." },
-    { keys:['contact','email','reach','linkedin','연락','이메일','컨택'],
-      answer:"You can reach Yoomi at yoomi.cha@utexas.edu, or connect on LinkedIn — both are linked on the About page." },
+      answer:"Yoomi is the inventor on 9 security-surveillance patents (US, China, Korea, and PCT) from her time at Samsung Techwin. The full list is on the Résumé page." },
+    { keys:['contact','email','reach','linkedin','hire','연락','이메일','컨택'],
+      answer:"Email Yoomi at yoomi.g.cha@gmail.com or connect on LinkedIn. Both are in the \"Let's talk\" section at the bottom of every page." },
     { keys:['hobby','hobbies','crochet','doll','sylvanian','취미','뜨개'],
-      answer:"Outside of work, Yoomi enjoys crocheting, collecting Sylvanian Families dolls, volunteering to teach UX design to kids, and spending time with her family." },
+      answer:"Outside of work, Yoomi enjoys sewing, crocheting, collecting Sylvanian Families dolls, volunteering to teach UX design to kids, and spending time with her family." },
     { keys:['education','school','degree','university','학력','학교','전공'],
       answer:"Yoomi holds a Master's in Information Studies from The University of Texas at Austin, and a Bachelor's in Industrial Design from Handong Global University." },
     { keys:['resume','cv','이력서'],
-      answer:"You can view or download her full résumé on the Résumé page!" }
+      answer:"You can view her résumé on the Résumé page, or download the PDF from the \"Let's talk\" section." }
   ];
-  var FALLBACK = "I don't have a canned answer for that one — feel free to email yoomi.cha@utexas.edu, or check the Résumé / Projects pages for more detail!";
+  var FALLBACK = "I don't have a ready answer for that one. Feel free to email yoomi.g.cha@gmail.com, or check the Résumé and Projects pages.";
 
   function respond(query){
     var q = query.toLowerCase();
@@ -1054,12 +1127,18 @@
     wrap.scrollTop = wrap.scrollHeight;
   }
 
+  window.ycHideHint = function(){
+    document.getElementById('yc-chat-hint').classList.remove('show');
+    try { localStorage.setItem('ycHintSeen','1'); } catch(e){}
+  };
+
   window.ycToggleChat = function(){
+    ycHideHint();
     document.getElementById('yc-chat-panel').classList.toggle('open');
   };
 
   window.ycAsk = function(topicKey){
-    var labelMap = {experience:'Tell me about her experience', projects:'What AI projects has she worked on?', patents:'Tell me about her patents', contact:'How can I contact her?'};
+    var labelMap = {experience:'Tell me about her experience', projects:'Which projects should I look at?', patents:'Tell me about her patents', contact:'How can I contact her?'};
     var label = labelMap[topicKey] || topicKey;
     addMessage(label, 'user');
     setTimeout(function(){ addMessage(respond(topicKey), 'bot'); }, 300);
@@ -1074,6 +1153,18 @@
     input.value = '';
     setTimeout(function(){ addMessage(respond(val), 'bot'); }, 300);
   };
+
+  // Introduce the chat once, on the first visit
+  var seen = false;
+  try { seen = localStorage.getItem('ycHintSeen') === '1'; } catch(e){}
+  if (!seen){
+    setTimeout(function(){
+      if (!document.getElementById('yc-chat-panel').classList.contains('open')){
+        document.getElementById('yc-chat-hint').classList.add('show');
+      }
+    }, 1500);
+    setTimeout(ycHideHint, 9000);
+  }
 })();
 </script>
 

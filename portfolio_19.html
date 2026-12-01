@@ -2,7 +2,7 @@
 <html>
 
 <head>
-	<title>2025 AI Hackathon — Top 10 | Yoomi Cha</title>
+	<title>Cisco AI Hackathon 2025 — Top 10 Finalist | Yoomi Cha</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 	<link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
@@ -52,7 +52,7 @@
     color:var(--faint); margin:0 0 10px;
   }
 
-  .hero{padding:72px 0 40px;}
+  .hero{padding-top:72px; padding-bottom:40px;}
   .hero h1{ font-size:clamp(28px,4vw,40px); font-weight:800; letter-spacing:-0.01em; margin:0 0 14px; line-height:1.15; }
   .hero .sub{ color:var(--muted); font-size:17px; max-width:640px; margin:0; }
 
@@ -80,6 +80,39 @@
   .back-to-top.visible{ opacity:1; visibility:visible; transform:translateY(0); }
   .back-to-top:hover{border-color:#d8dce1;}
 </style>
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
+</style>
+<style>
+  nav.site-nav a.nav-cta{color:var(--ink); font-weight:600; border:1px solid var(--rule); border-radius:999px; padding:6px 14px;}
+  .lets-talk,.site-footer{max-width:980px;}
+</style>
 </head>
 <body id="top">
 
@@ -87,16 +120,17 @@
   <div class="nav-inner">
     <a href="index.html" class="brand">Yoomi Cha</a>
     <ul>
-      <li><a href="work.html">Work</a></li>
+      <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="wrap hero">
-  <h1>2025 AI Hackathon — Top 10</h1>
-  <p class="sub">Cisco | 2025 — placed in the Top 10 at Cisco IT's 2025 AI Hackathon. Demo and full submission deck below.</p>
+  <h1>Cisco AI Hackathon 2025 — Top 10 Finalist</h1>
+  <p class="sub">Cisco · 2025. Placed in the Top 10 at Cisco IT's company-wide 2025 AI Hackathon. Demo and full submission deck below.</p>
 </div>
 
 <div class="wrap">
@@ -108,11 +142,20 @@
   </div>
 </div>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-    <span>© Yoomi Cha. All rights reserved.</span>
-    <span>2025</span>
+<div class="lets-talk" id="contact">
+  <div class="lt-card">
+    <h2>Let's talk</h2>
+    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
+    <div class="lt-actions">
+      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
+      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
+    </div>
   </div>
+</div>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
 <a class="back-to-top" id="back-to-top" href="#top">↑ Back to Top</a>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Work — Yoomi Cha</title>
+<title>Projects — Yoomi Cha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,244 +11,88 @@
 <link rel="icon" href="favicon.png" type="image/x-icon" />
 <style>
   :root{
-    --bg:#ffffff;
-    --ink:#15171c;
-    --muted:#6b7280;
-    --faint:#9aa1ab;
-    --rule:#e7e9ec;
-    --accent:#0c60ff;
-    --hero-bg:#111318;
-    --hero-muted:#9298a3;
-    --maxw:760px;
+    --bg:#ffffff; --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#0c60ff;
+    --maxw:860px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
+    margin:0; background:var(--bg); color:var(--ink);
     font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.6;
+    -webkit-font-smoothing:antialiased; line-height:1.6;
   }
   a{color:inherit; text-decoration:none;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    position:relative;
-    overflow:hidden;
-    background:radial-gradient(ellipse at 30% 20%, #3a2a5c 0%, #1a1030 45%, #0d0818 100%);
-    color:#fff;
-    padding:72px 24px 40px;
-    text-align:center;
-  }
-  .hero > *{position:relative; z-index:1;}
-  .hero h1{
-    font-size:clamp(34px,6vw,52px);
-    font-weight:800;
-    letter-spacing:-0.01em;
-    margin:0 0 28px;
-  }
-  .hero h1 a{
-    color:inherit;
-    text-decoration:none;
-  }
-  .hero .sub{
-    font-size:17px;
-    color:#d9cdee;
-    margin:0 0 10px;
-    line-height:1.7;
-  }
-  .hero .sub a{
-    color:#d9cdee;
-    text-decoration:underline;
-    text-underline-offset:3px;
-    transition:color .15s ease;
-  }
-  .hero .sub a:hover{color:#fff;}
-  .hero-nav{
-    margin-top:40px;
-    display:flex;
-    justify-content:center;
-    gap:32px;
-  }
-  .hero-nav a{
-    font-size:16px;
-    font-weight:600;
-    color:#a996c4;
-    padding-bottom:8px;
-  }
-  .hero-nav a.active{
-    color:#fff;
-    border-bottom:2px solid #fff;
-  }
+  .section-heading{font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); margin:0 0 24px;}
+  section{padding:40px 0 24px;}
+  section + section{padding-top:56px;}
 
-  /* ---------- Section headings ---------- */
-  .section-heading{
-    text-align:center;
-    font-size:15px;
-    font-weight:700;
-    color:var(--ink);
-    margin:0 0 40px;
-  }
-  section{padding:64px 0;}
-  section.rule-top{border-top:1px solid var(--rule);}
-
-  /* ---------- Featured Work (large stacked cards) ---------- */
-  .highlights{
-    display:flex;
-    flex-direction:column;
-    gap:56px;
-  }
+  /* ---------- Highlights ---------- */
+  .highlights{display:flex; flex-direction:column; gap:56px;}
   .feature-card{display:block;}
-  .feature-card .thumb{
-    border-radius:0;
-    overflow:hidden;
-    background:#f3f4f6;
-    border:1px solid var(--rule);
-  }
-  .feature-card .thumb img{width:100%; display:block;}
-  .feature-card .company{color:var(--ink); font-weight:600;}
-  .lock-badge{display:inline-block; margin-left:8px; padding:2px 8px; border:1px solid var(--rule); border-radius:999px; font-size:11px; font-weight:600; color:var(--muted); vertical-align:2px;}
+  .feature-card .thumb{overflow:hidden; background:#f3f4f6; border:1px solid var(--rule); border-radius:10px;}
+  .feature-card .thumb img{width:100%; display:block; transition:transform .25s ease;}
+  .feature-card:hover .thumb img{transform:scale(1.01);}
+  .feature-body{padding-top:18px;}
+  .feature-co{font-size:13px; color:var(--muted); margin:0 0 4px;}
+  .feature-co b{color:var(--ink);}
+  .feature-body h3{font-size:22px; font-weight:800; letter-spacing:-0.01em; margin:0 0 6px;}
+  .feature-card:hover h3{color:var(--accent);}
+  .one-liner{font-size:16px; color:var(--ink); margin:0 0 10px; max-width:720px;}
+  .before-after{display:inline-block; font-size:13px; font-weight:600; color:#3a2a5c; background:#f3effa; border-radius:999px; padding:5px 12px; margin:0 0 16px;}
+  .before-after span{color:var(--accent); margin:0 4px;}
+  .lock-badge{display:inline-block; margin-left:8px; padding:2px 8px; border:1px solid var(--rule); border-radius:999px; font-size:11px; font-weight:600; color:var(--muted); vertical-align:4px;}
 
-  /* ---------- Feature meta row: text left, stats right ---------- */
-  .feature-meta{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:24px;
-    margin-top:18px;
-    padding-top:16px;
-    padding-bottom:28px;
-    border-top:1px solid var(--rule);
-    border-bottom:1px solid var(--rule);
-  }
-  .feature-text{text-align:left;}
-  .feature-text h3{font-size:16px; font-weight:700; margin:0 0 4px;}
-  .feature-text p{font-size:13px; color:var(--muted); margin:0; text-align:left;}
-  @media (max-width:600px){
-    .feature-meta{flex-direction:column; align-items:flex-start; gap:20px;}
-  }
+  .outcomes{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding-top:16px; border-top:1px solid var(--rule);}
+  .oc-num{font-size:22px; font-weight:800; letter-spacing:-0.01em; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .oc-label{font-size:13px; color:var(--muted); line-height:1.4; margin-top:2px;}
+  @media (max-width:640px){ .outcomes{grid-template-columns:1fr 1fr;} }
 
-  /* ---------- Project Stats (2x2 grid, right-aligned block) ---------- */
-  .stats-row{
-    display:grid;
-    grid-template-columns:repeat(2,132px);
-    grid-template-rows:repeat(2,1fr);
-    gap:10px 36px;
-    flex-shrink:0;
-  }
-  .stats-row .stat{text-align:left;}
-  .stats-row .stat-num{
-    font-size:18px;
-    font-weight:800;
-    color:var(--ink);
-    letter-spacing:-0.01em;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .stats-row .stat-label{
-    font-size:10.5px;
-    font-weight:600;
-    color:var(--muted);
-    text-transform:uppercase;
-    letter-spacing:.04em;
-    margin-top:1px;
-    line-height:1.4;
-  }
-  @media (max-width:600px){
-    .stats-row{grid-template-columns:repeat(2,minmax(110px,1fr)); gap:10px 20px;}
-  }
+  /* ---------- Explorations ---------- */
+  .explore-card{display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center;}
+  .explore-card .thumb{aspect-ratio:16/10; overflow:hidden; border:1px solid var(--rule); border-radius:10px; background:#f3f4f6;}
+  .explore-card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .explore-card h3{font-size:18px; font-weight:800; margin:0 0 6px;}
+  .explore-card:hover h3{color:var(--accent);}
+  .explore-card p{font-size:14.5px; color:var(--muted); margin:0 0 10px;}
+  .award{display:inline-block; font-size:13px; font-weight:700; color:#7a4b00; background:#fff4dc; border-radius:999px; padding:5px 12px;}
+  @media (max-width:640px){ .explore-card{grid-template-columns:1fr;} }
+  .explore-row{display:flex; align-items:center; gap:14px; margin-top:20px; padding:14px 18px; border:1px solid var(--rule); border-radius:10px; font-size:14.5px; color:var(--muted);}
+  .explore-row b{color:var(--ink);}
+  .explore-row .arrow{margin-left:auto; color:var(--accent); font-weight:700;}
+  .explore-row:hover{border-color:#c9cfd8;}
+  .explore-row:hover b{color:var(--accent);}
 
-  /* ---------- Past Work (horizontal slider) ---------- */
-  .grid{
-    display:flex;
-    gap:14px;
-    overflow-x:auto;
-    overflow-y:hidden;
-    padding:4px 4px 16px;
-    scroll-snap-type:x proximity;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:thin;
-  }
-  .grid::-webkit-scrollbar{height:6px;}
-  .grid::-webkit-scrollbar-track{background:transparent;}
-  .grid::-webkit-scrollbar-thumb{background:var(--rule); border-radius:3px;}
+  /* ---------- Past work ---------- */
+  .pw-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px 20px;}
+  @media (max-width:720px){ .pw-grid{grid-template-columns:1fr 1fr;} }
+  .pw-card .thumb{aspect-ratio:4/3; overflow:hidden; border:1px solid var(--rule); border-radius:8px; background:#f3f4f6; transition:transform .15s ease, box-shadow .15s ease;}
+  .pw-card:hover .thumb{transform:translateY(-3px); box-shadow:0 12px 24px rgba(15,23,42,.08);}
+  .pw-card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .pw-card h3{font-size:14.5px; font-weight:700; margin:10px 0 2px; line-height:1.35;}
+  .pw-card p{font-size:12.5px; color:var(--muted); margin:0;}
+  .pw-card p b{color:var(--ink); font-weight:600;}
 
-  .card{
-    display:block;
-    flex:0 0 86px;
-    width:86px;
-    scroll-snap-align:start;
-  }
-  .card .thumb{
-    aspect-ratio:4/3;
-    background:#f3f4f6;
-    border-radius:0;
-    overflow:hidden;
-    border:1px solid var(--rule);
-    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  }
-  .card:hover .thumb{
-    transform:translateY(-3px);
-    box-shadow:0 12px 24px rgba(15,23,42,.08);
-    border-color:#d8dce1;
-  }
-  .card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
-  .card h3{
-    font-size:10px;
-    font-weight:700;
-    margin:8px 0 2px;
-    line-height:1.3;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-  }
-  .card p{font-size:9px; color:var(--muted); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .card .company{color:var(--ink); font-weight:600;}
-
-  /* ---------- Footer ---------- */
-  footer{
-    border-top:1px solid var(--rule);
-    padding:32px 0 64px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding-left:24px;
-    padding-right:24px;
-    font-size:13px;
-    color:var(--muted);
-  }
-  footer .brand{font-weight:700; color:var(--ink);}
+  .archive{margin-top:36px; border-top:1px solid var(--rule); padding-top:20px;}
+  .archive summary{cursor:pointer; font-size:14px; font-weight:600; color:var(--muted); list-style:none;}
+  .archive summary::-webkit-details-marker{display:none;}
+  .archive summary::before{content:"+ "; color:var(--accent); font-weight:700;}
+  .archive[open] summary::before{content:"– ";}
+  .archive ul{list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:8px 32px;}
+  .archive li{font-size:14px; display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid var(--rule); padding:6px 0;}
+  .archive li a:hover{color:var(--accent);}
+  .archive li span{color:var(--faint); font-size:12.5px; white-space:nowrap;}
+  @media (max-width:640px){ .archive ul{grid-template-columns:1fr;} }
 
   .back-to-top{
-    position:fixed;
-    right:24px;
-    bottom:24px;
-    background:#fff;
-    border:1px solid var(--rule);
-    border-radius:999px;
-    padding:10px 16px;
-    font-size:13px;
-    font-weight:600;
-    color:var(--ink);
-    box-shadow:0 8px 20px rgba(15,23,42,.08);
-    z-index:60;
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(8px);
-    transition:opacity .2s ease, transform .2s ease, border-color .15s ease;
+    position:fixed; right:24px; bottom:24px; background:#fff; border:1px solid var(--rule); border-radius:999px;
+    padding:10px 16px; font-size:13px; font-weight:600; color:var(--ink);
+    box-shadow:0 8px 20px rgba(15,23,42,.08); z-index:60;
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .2s ease, transform .2s ease;
   }
-  .back-to-top.visible{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-  }
-  .back-to-top:hover{border-color:#d8dce1;}
+  .back-to-top.visible{opacity:1; visibility:visible; transform:translateY(0);}
   .star-layer{
     position:absolute; inset:0; pointer-events:none;
     width:1px; height:1px;
@@ -705,7 +549,7 @@
       64.33vw 69.33vh 0 1.29px rgba(255,255,255,0.6),
       24.65vw 55.81vh 0 0.98px rgba(255,255,255,0.99),
       29.76vw 28.9vh 0 0.97px rgba(255,255,255,0.85);
-    animation:twinkle-strong 2.4s ease-in-out infinite;
+    animation:twinkle-strong 5s ease-in-out infinite;
   }
   .star-accent{
     box-shadow:
@@ -736,243 +580,267 @@
       26.08vw 23.55vh 0 1.4px rgba(233,214,255,0.88),
       30.19vw 72.29vh 0 0.81px rgba(233,214,255,0.73),
       69.28vw 6.21vh 0 0.89px rgba(233,214,255,0.55);
-    animation:twinkle-strong 3.6s ease-in-out infinite;
+    animation:twinkle-strong 6s ease-in-out infinite;
     animation-delay:1s;
   }
-  @keyframes twinkle-subtle{ 0%,100%{opacity:.65;} 50%{opacity:1;} }
-  @keyframes twinkle-strong{ 0%,100%{opacity:.15;} 50%{opacity:1;} }
+  @keyframes twinkle-subtle{ 0%,100%{opacity:.7;} 50%{opacity:.95;} }
+  @keyframes twinkle-strong{ 0%,100%{opacity:.4;} 50%{opacity:.85;} }
 </style>
+
+<style>
+  /* ---------- Compact site header (shared) ---------- */
+  .site-header{
+    position:relative; overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%, #3a2a5c 0%, #1a1030 55%, #0d0818 100%);
+    color:#fff; border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .site-header .sh-inner{
+    position:relative; z-index:1;
+    max-width:1000px; margin:0 auto; padding:22px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  }
+  .site-header .sh-name{font-size:20px; font-weight:800; color:#fff; text-decoration:none; border:none; letter-spacing:-0.01em;}
+  .site-header .sh-tag{margin:2px 0 0; font-size:14px; color:#d9cdee; font-weight:500;}
+  .site-header .sh-nav{display:flex; gap:24px; align-items:center;}
+  .site-header .sh-nav a{font-size:14px; font-weight:600; color:#a996c4; text-decoration:none; border:none; padding-bottom:4px;}
+  .site-header .sh-nav a:hover{color:#fff;}
+  .site-header .sh-nav a.active{color:#fff; border-bottom:2px solid #fff;}
+  .site-header .sh-nav a.sh-cta{color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px;}
+  .site-header .sh-nav a.sh-cta:hover{background:rgba(255,255,255,.1);}
+  @media (max-width:600px){ .site-header .sh-nav{gap:16px;} }
+</style>
+
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
+</style>
+
 </head>
 <body id="top">
-  
-<div class="hero">
+
+<header class="site-header">
   <div class="star-layer star-static"></div>
   <div class="star-layer star-subtle"></div>
-  <div class="star-layer star-strong"></div>
-  <div class="star-layer star-accent"></div>
-  <h1><a href="index.html">Yoomi Cha</a></h1>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> 10+ years of Product/UX Design experience </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> Simplifying complex enterprise ecosystems into scalable, data-driven </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> SaaS and AI experiences that drive business growth and user engagement. </p>
-    <p class="sub" style="color: #d9cdee; font-weight:700;"> 💡 Inventor of 9 security-related patents </p>
-    <p class="sub"> Senior Product Designer · Previously at <a href="https://www.cisco.com" target="_blank" rel="noopener">Cisco</a> / Poly / Samsung Techwin</p>
-  <nav class="hero-nav">
-    <a href="work.html" class="active">Projects</a>
-    <a href="resume.html">Résumé</a>
-    <a href="about.html">About</a>
-  </nav>
-</div>
+  <div class="sh-inner">
+    <div>
+      <a class="sh-name" href="index.html">Yoomi Cha</a>
+      <p class="sh-tag">I turn complex B2B workflows into products people trust.</p>
+    </div>
+    <nav class="sh-nav" aria-label="Main">
+      <a href="work.html" class="active">Projects</a>
+      <a href="resume.html">Résumé</a>
+      <a href="about.html">About</a>
+      <a href="#contact" class="sh-cta">Contact</a>
+    </nav>
+  </div>
+</header>
 
 <div class="wrap">
 
   <section>
     <p class="section-heading">Highlights</p>
     <div class="highlights">
-      <a class="feature-card" href="portfolio_moon.html">
-        <div class="thumb"><img src="images/files/Moon/ui-launchsite.png" alt="Take Me to the Moon — AI-directed VR story game"></div>
-        <div class="feature-meta">
-          <div class="feature-text">
-            <h3>Take Me to the Moon — AI-Directed VR Story <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
-            <p>Project Lead · UX/VR UI Designer, 2026 · <span class="company">Immerse the Bay Hackathon</span></p>
-          </div>
-          <!-- Edit the numbers/labels below for this project -->
-          <div class="stats-row">
-            <div class="stat"><div class="stat-num">🏆 Winner</div><div class="stat-label">Best Storytelling</div></div>
-            <div class="stat"><div class="stat-num">51</div><div class="stat-label">Teams Competed</div></div>
-            <div class="stat"><div class="stat-num">6</div><div class="stat-label">Checkpoints</div></div>
-            <div class="stat"><div class="stat-num">Quest 3</div><div class="stat-label">Standalone VR</div></div>
-          </div>
-        </div>
-      </a>
-
-      <a class="feature-card" href="portfolio_yoomi_workspace_password.html">
-        <div class="thumb"><img src="images/pic22.png" alt="Advanced AI Revenue Workspace"></div>
-        <div class="feature-meta">
-          <div class="feature-text">
-            <h3>Advanced AI Revenue Workspace <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
-            <p>Design &amp; Prototype, 2026 · <span class="company">Side Project</span></p>
-          </div>
-          <!-- Edit the numbers/labels below for this project -->
-          <div class="stats-row">
-            <div class="stat"><div class="stat-num">4</div><div class="stat-label">Seller Roles</div></div>
-            <div class="stat"><div class="stat-num">3</div><div class="stat-label">Core Views</div></div>
-            <div class="stat"><div class="stat-num">WCAG</div><div class="stat-label">Light &amp; Dark</div></div>
-            <div class="stat"><div class="stat-num">HITL</div><div class="stat-label">AI Review</div></div>
-          </div>
-        </div>
-      </a>
-
       <a class="feature-card" href="portfolio_16.html">
-        <div class="thumb"><img src="images/pic16.png" alt="Salesforce Renewal Risk 2.0"></div>
-        <div class="feature-meta">
-          <div class="feature-text">
-            <h3>Salesforce Renewal Risk 2.0</h3>
-            <p>Senior Product Designer, 2023–2024 · <span class="company">Cisco</span></p>
-          </div>
-          <!-- Edit the numbers/labels below for this project -->
-          <div class="stats-row">
-            <div class="stat"><div class="stat-num">5,000+</div><div class="stat-label">Users</div></div>
-            <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Countries</div></div>
-            <div class="stat"><div class="stat-num">$200M+</div><div class="stat-label">Deals</div></div>
-            <div class="stat"><div class="stat-num">5% ↑</div><div class="stat-label">ARR Impact</div></div>
+        <div class="thumb"><img src="images/pic16.png" alt="Renewal Risk 2.0"></div>
+        <div class="feature-body">
+          <p class="feature-co"><b>Cisco</b> · Senior Product Designer, Design &amp; Research Lead · 2023–2024</p>
+          <h3>Renewal Risk 2.0</h3>
+          <p class="one-liner">Turned an AI risk score sellers ignored into a trusted, actionable workflow for 5,000+ sellers.</p>
+          <p class="before-after">Hidden deal widget <span>→</span> Console Home for every seller</p>
+          <div class="outcomes">
+            <div class="oc"><div class="oc-num">5,000+</div><div class="oc-label">sellers now see risk on their Home</div></div>
+            <div class="oc"><div class="oc-num">$200M+</div><div class="oc-label">renewal portfolio made visible</div></div>
+            <div class="oc"><div class="oc-num">100%</div><div class="oc-label">of participants passed UAT</div></div>
+            <div class="oc"><div class="oc-num">+5%</div><div class="oc-label">renewal ARR in 2024–2025, after launch</div></div>
           </div>
         </div>
       </a>
 
       <a class="feature-card" href="portfolio_18.html">
-        <div class="thumb"><img src="images/pic18.png" alt="Sales AI Assistant Proposal"></div>
-        <div class="feature-meta">
-          <div class="feature-text">
-            <h3>Sales AI Assistant Proposal</h3>
-            <p>Senior Product Designer, 2024–2025 · <span class="company">Cisco</span></p>
-          </div>
-          <!-- Edit the numbers/labels below for this project -->
-          <div class="stats-row">
-            <div class="stat"><div class="stat-num">$12B</div><div class="stat-label">New Sale Revenue</div></div>
-            <div class="stat"><div class="stat-num">150,000+</div><div class="stat-label">Annual Opportunities</div></div>
-            <div class="stat"><div class="stat-num">20% ↑</div><div class="stat-label">Workflow Efficiency</div></div>
-            <div class="stat"><div class="stat-num">62,000+</div><div class="stat-label">Channel Partners</div></div>
+        <div class="thumb"><img src="images/pic18.png" alt="Cisco Sales AI Assistant" loading="lazy" decoding="async"></div>
+        <div class="feature-body">
+          <p class="feature-co"><b>Cisco</b> · Senior Product Designer · 2024–2025</p>
+          <h3>Sales AI Assistant</h3>
+          <p class="one-liner">Turned an ambiguous “AI for sellers” brief into a 4-sprint chat MVP and a workspace vision to replace 30+ tools.</p>
+          <p class="before-after">30+ scattered tools <span>→</span> one assistant inside the sales console</p>
+          <div class="outcomes">
+            <div class="oc"><div class="oc-num">100+ → 4</div><div class="oc-label">AI use cases focused into core use cases</div></div>
+            <div class="oc"><div class="oc-num">4 sprints</div><div class="oc-label">chat MVP shaped through rapid testing</div></div>
+            <div class="oc"><div class="oc-num">62,000+</div><div class="oc-label">channel partners in the selling motion</div></div>
+            <div class="oc"><div class="oc-num">~20%</div><div class="oc-label">of seller time targeted (projected)</div></div>
           </div>
         </div>
       </a>
 
+      <a class="feature-card" href="portfolio_yoomi_workspace_password.html">
+        <div class="thumb"><img src="images/pic22.png" alt="AI Revenue Workspace" loading="lazy" decoding="async"></div>
+        <div class="feature-body">
+          <p class="feature-co"><b>Side project</b> · Design &amp; working prototype · 2026</p>
+          <h3>AI Revenue Workspace <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
+          <p class="one-liner">Took my Cisco Sales AI work one step further: one AI workspace for every seller role, designed in Figma and built in code.</p>
+          <p class="before-after">Role-specific consoles <span>→</span> one workspace with human review on every AI draft</p>
+          <div class="outcomes">
+            <div class="oc"><div class="oc-num">Built</div><div class="oc-label">working React + TypeScript prototype</div></div>
+            <div class="oc"><div class="oc-num">HITL</div><div class="oc-label">AI drafts RFPs and pitches; people approve</div></div>
+            <div class="oc"><div class="oc-num">WCAG</div><div class="oc-label">checked in light and dark themes</div></div>
+          </div>
+        </div>
+      </a>
     </div>
   </section>
 
   <section>
-    <p class="section-heading">Past Work</p>
-    <div class="grid">
-      <a class="card" href="portfolio_20.html">
-        <div class="thumb"><img src="images/pic20.png" alt=""></div>
-        <h3>SFDC Renewals AI Support — C360, O360</h3>
-        <p>Senior Product Designer, 2025 · <span class="company">Cisco</span></p>
-      </a>
+    <p class="section-heading">Explorations</p>
+    <a class="explore-card" href="portfolio_moon.html">
+      <div class="thumb"><img src="images/files/Moon/ui-launchsite.png" alt="Take Me to the Moon — AI-directed VR story game" loading="lazy" decoding="async"></div>
+      <div>
+        <h3>Take Me to the Moon — AI-Directed VR Story <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
+        <p>Started and led a 4-person hackathon team; designed the VR UI for a story an AI agent rewrites with every player choice.</p>
+        <span class="award">🏆 Winner · Best Storytelling (51 teams) · Immerse the Bay 2026</span>
+      </div>
+    </a>
+    <a class="explore-row" href="portfolio_19.html">
+      <span class="award">Top 10 Finalist</span>
+      <span><b>Cisco AI Hackathon 2025</b> · Company-wide AI hackathon, demo and submission deck</span>
+      <span class="arrow">→</span>
+    </a>
+  </section>
 
-      <a class="card" href="portfolio_21.html">
-        <div class="thumb"><img src="images/pic21.png" alt=""></div>
+  <section>
+    <p class="section-heading">More from Cisco, Poly &amp; Samsung</p>
+    <div class="pw-grid">
+      <a class="pw-card" href="portfolio_20.html">
+        <div class="thumb"><img src="images/pic20.png" alt="" loading="lazy" decoding="async"></div>
+        <h3>C360/O360 AI Assistant</h3>
+        <p><b>Cisco</b> · 2025</p>
+      </a>
+      <a class="pw-card" href="portfolio_21.html">
+        <div class="thumb"><img src="images/pic21.png" alt="" loading="lazy" decoding="async"></div>
         <h3>Security MFA Bypass Request</h3>
-        <p>Senior Product Designer, 2026 · <span class="company">Cisco</span></p>
+        <p><b>Cisco</b> · 2026</p>
       </a>
-
-      <a class="card" href="portfolio_17.html">
-        <div class="thumb"><img src="images/pic17.png" alt=""></div>
-        <h3>Next SFDC Renewals Console Proposal</h3>
-        <p>Senior Product Designer, 2023–2024 · <span class="company">Cisco</span></p>
+      <a class="pw-card" href="portfolio_17.html">
+        <div class="thumb"><img src="images/pic17.png" alt="" loading="lazy" decoding="async"></div>
+        <h3>Next-Gen Renewals Console</h3>
+        <p><b>Cisco</b> · 2023–2024</p>
       </a>
-      <a class="card" href="portfolio_1.html">
-        <div class="thumb"><img src="images/pic01.png" alt=""></div>
-        <h3>Smart Conference Phone Trio 8300</h3>
-        <p>Senior Product Designer, Released 2019 · <span class="company">Poly</span></p>
+      <a class="pw-card" href="portfolio_1.html">
+        <div class="thumb"><img src="images/pic01.png" alt="" loading="lazy" decoding="async"></div>
+        <h3>Trio 8300 Conference Phone</h3>
+        <p><b>Poly</b> · Shipped 2019</p>
       </a>
-      <a class="card" href="portfolio_2.html">
-        <div class="thumb"><img src="images/pic02.png" alt=""></div>
-        <h3>Opioid Overdose Prevention</h3>
-        <p>Voluntary project, submitted to UXPA · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_3.html">
-        <div class="thumb"><img src="images/pic03.png" alt=""></div>
-        <h3>Research for a Dual Screen Device</h3>
-        <p>Graduate capstone with Dell · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_4.html">
-        <div class="thumb"><img src="images/pic04.png" alt=""></div>
-        <h3>Outfit App Research & Design</h3>
-        <p>Information Architecture and Design · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_5.html">
-        <div class="thumb"><img src="images/pic05.png" alt=""></div>
-        <h3>Greenbud App Research & Design</h3>
-        <p>Interaction Design · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_6.html">
-        <div class="thumb"><img src="images/pic06.png" alt=""></div>
-        <h3>Designing Self Diagnosis Web</h3>
-        <p>Rapid Prototyping / Lean UX · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_8.html">
-        <div class="thumb"><img src="images/pic07.png" alt=""></div>
-        <h3>Redesigning I-School Website</h3>
-        <p>Voluntary project with I-School · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_8.html">
-        <div class="thumb"><img src="images/pic08.png" alt=""></div>
-        <h3>HRC Exhibition AR/VR App</h3>
-        <p>Rapid Prototyping / Lean UX · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_9.html">
-        <div class="thumb"><img src="images/pic09.png" alt=""></div>
-        <h3>Improving the 'Air' Main Page — Research & Design</h3>
-        <p>UX Design Intern · <span class="company">TCEQ</span></p>
-      </a>
-      <a class="card" href="portfolio_10.html">
-        <div class="thumb"><img src="images/pic10.png" alt=""></div>
-        <h3>Eye Tracking Experiment Research</h3>
-        <p>Advanced Human-Computer Interaction · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_11.html">
-        <div class="thumb"><img src="images/pic11.png" alt=""></div>
-        <h3>Redesigning CapMetro App</h3>
-        <p>Human-Computer Interaction · <span class="company">UT Austin</span></p>
-      </a>
-      <a class="card" href="portfolio_12.html">
-        <div class="thumb"><img src="images/pic12.png" alt=""></div>
-        <h3>Wisent Toolbox Web/Mobile</h3>
-        <p>Senior Product Designer · <span class="company">Samsung Techwin</span></p>
-      </a>
-      <a class="card" href="portfolio_13.html">
-        <div class="thumb"><img src="images/pic13.png" alt=""></div>
+      <a class="pw-card" href="portfolio_13.html">
+        <div class="thumb"><img src="images/pic13.png" alt="" loading="lazy" decoding="async"></div>
         <h3>Smart Security Manager</h3>
-        <p>Senior Product Designer · <span class="company">Samsung Techwin</span></p>
+        <p><b>Samsung Techwin</b></p>
       </a>
-      <a class="card" href="portfolio_14.html">
-        <div class="thumb"><img src="images/pic14.png" alt=""></div>
-        <h3>SSM Module Type</h3>
-        <p>Senior Product Designer · <span class="company">Samsung Techwin</span></p>
+      <a class="pw-card" href="portfolio_12.html">
+        <div class="thumb"><img src="images/pic12.png" alt="" loading="lazy" decoding="async"></div>
+        <h3>Wisent Toolbox Web/Mobile</h3>
+        <p><b>Samsung Techwin</b></p>
       </a>
-      <a class="card" href="portfolio_15.html">
-        <div class="thumb"><img src="images/pic15.png" alt=""></div>
-        <h3>Vertical Market Solution</h3>
-        <p>Senior Product Designer · <span class="company">Samsung Techwin</span></p>
-      </a>
-
     </div>
+
+    <details class="archive">
+      <summary>Archive — earlier Samsung work, grad school &amp; internship projects (12)</summary>
+      <ul>
+        <li><a href="portfolio_14.html">SSM Module Type</a><span>Samsung Techwin</span></li>
+        <li><a href="portfolio_15.html">Vertical Market Solution</a><span>Samsung Techwin</span></li>
+        <li><a href="portfolio_2.html">Opioid Overdose Prevention</a><span>UT Austin · UXPA 2018</span></li>
+        <li><a href="portfolio_3.html">Research for a Dual Screen Device</a><span>UT Austin · with Dell</span></li>
+        <li><a href="portfolio_10.html">Eye Tracking Experiment Research</a><span>UT Austin</span></li>
+        <li><a href="portfolio_9.html">Improving the 'Air' Main Page</a><span>TCEQ · UX Design Intern</span></li>
+        <li><a href="portfolio_4.html">Outfit App Research &amp; Design</a><span>UT Austin</span></li>
+        <li><a href="portfolio_5.html">Greenbud App Research &amp; Design</a><span>UT Austin</span></li>
+        <li><a href="portfolio_6.html">Designing Self Diagnosis Web</a><span>UT Austin</span></li>
+        <li><a href="portfolio_7.html">Redesigning I-School Website</a><span>UT Austin</span></li>
+        <li><a href="portfolio_8.html">HRC Exhibition AR/VR App</a><span>UT Austin</span></li>
+        <li><a href="portfolio_11.html">Redesigning CapMetro App</a><span>UT Austin</span></li>
+      </ul>
+    </details>
   </section>
 
 </div>
 
-<footer>
-  <span class="brand">Yoomi Cha</span>
-  <span>yoomi.design@gmail.com</span>
-  <span>2026</span>
+<div class="lets-talk" id="contact">
+  <div class="lt-card">
+    <h2>Let's talk</h2>
+    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
+    <div class="lt-actions">
+      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
+      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
 <a class="back-to-top" id="back-to-top" href="#top">↑ Back to Top</a>
-
 <script>
   var backToTop = document.getElementById('back-to-top');
   window.addEventListener('scroll', function(){
-    if (window.scrollY > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
-    }
+    backToTop.classList.toggle('visible', window.scrollY > 400);
   });
 </script>
+
 
 <style>
   #yc-chat-launcher{
     position:fixed; bottom:24px; left:24px; z-index:9999;
-    width:56px; height:56px; border-radius:50%;
+    height:48px; padding:0 18px 0 14px; border-radius:999px;
     background:linear-gradient(160deg,#3a2a5c,#1a1030);
-    border:1px solid rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.18);
     box-shadow:0 8px 24px rgba(0,0,0,.35);
-    display:flex; align-items:center; justify-content:center;
+    display:flex; align-items:center; gap:8px;
     cursor:pointer; transition:transform .15s ease;
-    font-size:24px;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:14px; font-weight:600; color:#fff;
   }
-  #yc-chat-launcher:hover{transform:scale(1.06);}
+  #yc-chat-launcher .yc-ico{font-size:20px; line-height:1;}
+  #yc-chat-launcher:hover{transform:translateY(-1px);}
+  @media (max-width:480px){ #yc-chat-launcher .yc-label{display:none;} #yc-chat-launcher{padding:0 14px;} }
+  #yc-chat-hint{
+    position:fixed; bottom:84px; left:24px; z-index:9999;
+    max-width:260px; background:#fff; color:#15171c;
+    border-radius:12px; padding:12px 34px 12px 14px;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:13px; line-height:1.5;
+    box-shadow:0 12px 32px rgba(0,0,0,.25);
+    display:none;
+  }
+  #yc-chat-hint.show{display:block;}
+  #yc-chat-hint::after{content:""; position:absolute; left:28px; bottom:-6px; width:12px; height:12px; background:#fff; transform:rotate(45deg);}
+  #yc-chat-hint button{position:absolute; top:6px; right:8px; background:none; border:none; cursor:pointer; color:#6b7280; font-size:14px;}
   #yc-chat-panel{
-    position:fixed; bottom:92px; left:24px; z-index:9999;
+    position:fixed; bottom:84px; left:24px; z-index:9999;
     width:320px; max-width:calc(100vw - 48px);
     height:420px; max-height:calc(100vh - 140px);
     background:#1a1030;
@@ -992,22 +860,17 @@
     font-size:14px; font-weight:700;
   }
   .yc-chat-header .yc-sub{font-size:11px; font-weight:400; color:#b9c3e0; margin-top:2px;}
-  .yc-chat-close{cursor:pointer; opacity:.7; font-size:16px;}
+  .yc-chat-close{cursor:pointer; opacity:.7; font-size:16px; background:none; border:none; color:#fff;}
   .yc-chat-close:hover{opacity:1;}
   .yc-chat-messages{
     flex:1; overflow-y:auto; padding:14px 16px;
     display:flex; flex-direction:column; gap:10px;
     background:#201535;
   }
-  .yc-msg{
-    font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px;
-    max-width:86%;
-  }
+  .yc-msg{font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:86%;}
   .yc-msg.yc-bot{background:#332654; color:#e9e4f5; align-self:flex-start; border-bottom-left-radius:3px;}
-  .yc-msg.yc-user{background:var(--accent); color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
-  .yc-quick-replies{
-    display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px;
-  }
+  .yc-msg.yc-user{background:#0c60ff; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+  .yc-quick-replies{display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px; background:#201535;}
   .yc-quick-replies button{
     background:#2a2045; color:#d9cdee; border:1px solid rgba(255,255,255,.12);
     border-radius:20px; padding:6px 12px; font-size:11.5px; cursor:pointer;
@@ -1025,33 +888,34 @@
   }
   .yc-chat-input-row input::placeholder{color:#b8aed0;}
   .yc-chat-input-row button{
-    background:var(--accent); color:#fff; border:none; border-radius:20px;
+    background:#0c60ff; color:#fff; border:none; border-radius:20px;
     padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;
   }
   .yc-chat-input-row button:hover{filter:brightness(1.12);}
 </style>
 
-<div id="yc-chat-launcher" onclick="ycToggleChat()">💬</div>
+<div id="yc-chat-hint" role="status">Hi! I can answer quick questions about Yoomi's projects, patents, or how to reach her.<button type="button" aria-label="Dismiss" onclick="ycHideHint()">✕</button></div>
+<button id="yc-chat-launcher" type="button" onclick="ycToggleChat()" aria-label="Ask about Yoomi's work"><span class="yc-ico" aria-hidden="true">💬</span><span class="yc-label">Ask about my work</span></button>
 
-<div id="yc-chat-panel">
+<div id="yc-chat-panel" role="dialog" aria-label="Ask about Yoomi">
   <div class="yc-chat-header">
     <div>
       Ask about Yoomi
-      <div class="yc-sub">Usually answers in a snap ⚡</div>
+      <div class="yc-sub">Quick answers about her work ⚡</div>
     </div>
-    <span class="yc-chat-close" onclick="ycToggleChat()">✕</span>
+    <button type="button" class="yc-chat-close" onclick="ycToggleChat()" aria-label="Close">✕</button>
   </div>
   <div id="yc-chat-messages" class="yc-chat-messages">
-    <div class="yc-msg yc-bot">Hi! 👋 I can answer quick questions about Yoomi's experience, projects, patents, education, or how to get in touch. Try one of the buttons below, or type your own question.</div>
+    <div class="yc-msg yc-bot">Hi! 👋 Ask about Yoomi's experience, projects, patents, education, or how to get in touch. Try a button below, or type your own question.</div>
   </div>
   <div class="yc-quick-replies">
     <button onclick="ycAsk('experience')">Experience</button>
-    <button onclick="ycAsk('projects')">AI Projects</button>
+    <button onclick="ycAsk('projects')">Projects</button>
     <button onclick="ycAsk('patents')">Patents</button>
     <button onclick="ycAsk('contact')">Contact</button>
   </div>
   <div class="yc-chat-input-row">
-    <input id="yc-chat-input" type="text" placeholder="Ask a question…" onkeydown="if(event.key==='Enter'){ycSubmit();}">
+    <input id="yc-chat-input" type="text" placeholder="Ask a question…" aria-label="Your question" onkeydown="if(event.key==='Enter'){ycSubmit();}">
     <button onclick="ycSubmit()">Send</button>
   </div>
 </div>
@@ -1060,21 +924,21 @@
 (function(){
   var KB = [
     { keys:['experience','years','background','senior','career','경력','연차','배경'],
-      answer:"Yoomi has 10+ years of Product/UX Design experience. She's currently a Senior Product Designer at Cisco, and previously worked at Samsung Techwin and Poly." },
+      answer:"Yoomi has 10+ years of Product/UX design experience. Most recently she was a Senior Product Designer at Cisco (2022–2026); before that she designed at Poly and Samsung Techwin." },
     { keys:['project','projects','ai','portfolio','work','작업','프로젝트','포트폴리오'],
-      answer:"A few highlights: Take Me to the Moon, an AI-directed VR story game that won Best Storytelling (Visko Prize) at Immerse the Bay 2026; the Advanced AI Revenue Workspace; Salesforce Renewal Risk 2.0, Sales AI Assistant Proposal, SFDC Renewals AI Support (C360/O360), and a Security MFA Bypass Request redesign — all at Cisco. Check the Projects page for the full case studies!" },
+      answer:"Start with Renewal Risk 2.0 and the Sales AI Assistant, both at Cisco. Also worth a look: the AI Revenue Workspace (a side project that extends her Cisco Sales AI work), the C360/O360 AI Assistant, the MFA Bypass Request redesign, and Take Me to the Moon, the VR story game that won Best Storytelling at Immerse the Bay 2026." },
     { keys:['patent','patents','특허'],
-      answer:"Yoomi holds 9 security-related patents in Security Surveillance Monitoring Systems from her time at Samsung Techwin." },
-    { keys:['contact','email','reach','linkedin','연락','이메일','컨택'],
-      answer:"You can reach Yoomi at yoomi.cha@utexas.edu, or connect on LinkedIn — both are linked on the About page." },
+      answer:"Yoomi is the inventor on 9 security-surveillance patents (US, China, Korea, and PCT) from her time at Samsung Techwin. The full list is on the Résumé page." },
+    { keys:['contact','email','reach','linkedin','hire','연락','이메일','컨택'],
+      answer:"Email Yoomi at yoomi.g.cha@gmail.com or connect on LinkedIn. Both are in the \"Let's talk\" section at the bottom of every page." },
     { keys:['hobby','hobbies','crochet','doll','sylvanian','취미','뜨개'],
-      answer:"Outside of work, Yoomi enjoys crocheting, collecting Sylvanian Families dolls, volunteering to teach UX design to kids, and spending time with her family." },
+      answer:"Outside of work, Yoomi enjoys sewing, crocheting, collecting Sylvanian Families dolls, volunteering to teach UX design to kids, and spending time with her family." },
     { keys:['education','school','degree','university','학력','학교','전공'],
       answer:"Yoomi holds a Master's in Information Studies from The University of Texas at Austin, and a Bachelor's in Industrial Design from Handong Global University." },
     { keys:['resume','cv','이력서'],
-      answer:"You can view or download her full résumé on the Résumé page!" }
+      answer:"You can view her résumé on the Résumé page, or download the PDF from the \"Let's talk\" section." }
   ];
-  var FALLBACK = "I don't have a canned answer for that one — feel free to email yoomi.cha@utexas.edu, or check the Résumé / Projects pages for more detail!";
+  var FALLBACK = "I don't have a ready answer for that one. Feel free to email yoomi.g.cha@gmail.com, or check the Résumé and Projects pages.";
 
   function respond(query){
     var q = query.toLowerCase();
@@ -1095,12 +959,18 @@
     wrap.scrollTop = wrap.scrollHeight;
   }
 
+  window.ycHideHint = function(){
+    document.getElementById('yc-chat-hint').classList.remove('show');
+    try { localStorage.setItem('ycHintSeen','1'); } catch(e){}
+  };
+
   window.ycToggleChat = function(){
+    ycHideHint();
     document.getElementById('yc-chat-panel').classList.toggle('open');
   };
 
   window.ycAsk = function(topicKey){
-    var labelMap = {experience:'Tell me about her experience', projects:'What AI projects has she worked on?', patents:'Tell me about her patents', contact:'How can I contact her?'};
+    var labelMap = {experience:'Tell me about her experience', projects:'Which projects should I look at?', patents:'Tell me about her patents', contact:'How can I contact her?'};
     var label = labelMap[topicKey] || topicKey;
     addMessage(label, 'user');
     setTimeout(function(){ addMessage(respond(topicKey), 'bot'); }, 300);
@@ -1115,6 +985,18 @@
     input.value = '';
     setTimeout(function(){ addMessage(respond(val), 'bot'); }, 300);
   };
+
+  // Introduce the chat once, on the first visit
+  var seen = false;
+  try { seen = localStorage.getItem('ycHintSeen') === '1'; } catch(e){}
+  if (!seen){
+    setTimeout(function(){
+      if (!document.getElementById('yc-chat-panel').classList.contains('open')){
+        document.getElementById('yc-chat-hint').classList.add('show');
+      }
+    }, 1500);
+    setTimeout(ycHideHint, 9000);
+  }
 })();
 </script>
 

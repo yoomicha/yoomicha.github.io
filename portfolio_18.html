@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>New Sales AI Assistant Project | Yoomi Cha</title>
+<title>Sales AI Assistant — From 30+ Tools to One AI Assistant | Yoomi Cha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -71,7 +71,7 @@
   }
 
   /* HERO */
-  .hero{padding:72px 0 0;}
+  .hero{padding-top:72px;}
   .hero h1{
     font-size:clamp(28px,4vw,40px);
     font-weight:800; letter-spacing:-0.01em;
@@ -268,10 +268,40 @@
     color:var(--faint); font-size:13px;
   }
   footer .next{color:var(--accent); font-weight:600; text-decoration:none;}
-
-  /* ---------- Image blur (video and gif excluded) ---------- */
-  img:not([src$=".gif"]){ filter: blur(14px); }
 </style>
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
+</style>
+<style>
+  nav.site-nav a.nav-cta{color:var(--ink); font-weight:600; border:1px solid var(--rule); border-radius:999px; padding:6px 14px;}
+</style>
+<style>.lets-talk,.site-footer,.project-links{max-width:980px;}</style>
 </head>
 <body>
 
@@ -282,12 +312,13 @@
       <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="wrap hero">
-  <h1>New Sales AI Assistant Project</h1>
+  <h1>Sales AI Assistant — From 30+ Tools to One AI Assistant</h1>
   <p class="sub" style="max-width: none; width: 100%;">Sellers spend significant time hopping between 30+ tools to find customer and solution information. Starting from a fairly ambiguous goal — unify those scattered tools through a conversational AI to save users' time — I moved through rapid usability testing and prompt-guided chat design toward a mid/long-term proposal for a fully customized, dashboard-style AI experience.</p>
 
   <div class="stat-row">
@@ -314,7 +345,7 @@
     <source src="images/files/SalesAI/mov_0.mov" type="video/mp4">
     Your browser does not support the video tag.
   </video>
-  <p class="cap">mov_0 — hero demo</p>
+  <p class="cap">Sales AI Assistant: core experience walkthrough</p>
 </div>
 
   <div class="meta-row">
@@ -351,7 +382,7 @@
     </div>
 
     <div style="flex: 1;">
-      <img src="images/files/SalesAI/img_2.png" alt="AI Assistant for Sales — Next Best Action example" style="width: 100%; border-radius: 8px; border: 1px solid var(--rule); display: block;">
+      <img loading="lazy" decoding="async" src="images/files/SalesAI/img_2.png" alt="AI Assistant for Sales — Next Best Action example" style="width: 100%; border-radius: 8px; border: 1px solid var(--rule); display: block;">
       <p class="cap">POC built by Sales Engineering in Webex</p>
     </div>
   </div>
@@ -364,19 +395,19 @@
 
 <div class="compare-grid cols-2" style="display: flex; flex-direction: row; align-items: stretch; gap: 20px; margin-top: -30px;">
   <div style="flex: 1; display: flex; flex-direction: column;">
-    <img src="images/files/SalesAI/img_3.png" alt="Persona journeys across selling motion" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_3.png" alt="Persona journeys across selling motion" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
     <p class="cap">Persona journeys across the selling motion</p>
   </div>
   <div style="flex: 1; display: flex; flex-direction: column;">
-    <img src="images/files/SalesAI/img_4.png" alt="Data visibility painpoints across selling motion" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_4.png" alt="Data visibility painpoints across selling motion" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
     <p class="cap">Data visibility pain points across the selling motion</p>
   </div>
   <div style="flex: 1; display: flex; flex-direction: column;">
-    <img src="images/files/SalesAI/img_5.png" alt="Humans and the loop framework" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_5.png" alt="Humans and the loop framework" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
     <p class="cap">The "Humans and the loop" framework</p>
   </div>
   <div style="flex: 1; display: flex; flex-direction: column;">
-    <img src="images/files/SalesAI/img_6.png" alt="4 core use cases emerge" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_6.png" alt="4 core use cases emerge" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
     <p class="cap">The 4 core use cases that emerged</p>
   </div>
 </div>
@@ -385,11 +416,11 @@
   
   <div class="compare-grid cols-2" style="display: flex; gap: 16px; align-items: stretch; height: 350px;">
     <div style="flex: 1;">
-      <img src="images/files/SalesAI/img_7.png" alt="Submit a response to customer RFP flow" style="object-fit: cover; height: 100%; width: 100%;">
+      <img loading="lazy" decoding="async" src="images/files/SalesAI/img_7.png" alt="Submit a response to customer RFP flow" style="object-fit: cover; height: 100%; width: 100%;">
       <p class="cap">Customer RFP response process flow</p>
     </div>
     <div style="flex: 1;">
-      <img src="images/files/SalesAI/img_8.png" alt="Sales AI Pre-mortem workshop" style="object-fit: cover; height: 100%; width: 100%;">
+      <img loading="lazy" decoding="async" src="images/files/SalesAI/img_8.png" alt="Sales AI Pre-mortem workshop" style="object-fit: cover; height: 100%; width: 100%;">
       <p class="cap">Art of Possible stakeholder workshop</p>
     </div>
   </div>
@@ -406,15 +437,15 @@
 
 <div class="compare-grid" style="margin-top: -40px;">
   <div>
-    <img src="images/files/SalesAI/img_9.png" alt="Cisco AI Assistant for Sales chat entry point">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_9.png" alt="Cisco AI Assistant for Sales chat entry point">
     <p class="cap">Chat interface entry point</p>
   </div>
   <div>
-    <img src="images/files/SalesAI/img_10.png" alt="Sales AI generate a document flow">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_10.png" alt="Sales AI generate a document flow">
     <p class="cap">Improved Chat interface entry point</p>
   </div>
   <div>
-    <img src="images/files/SalesAI/img_11.png" alt="Cisco AI Assistant for Sales Beta home screen">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/img_11.png" alt="Cisco AI Assistant for Sales Beta home screen">
     <p class="cap">Final Chat interface entry point</p>
   </div>
 </div>
@@ -439,11 +470,11 @@
   <!-- mov_1, mov_2, mov_3 placeholders -->
 <div style="display: flex; gap: 20px;">
   <div class="video-frame" style="flex: 1;">
-    <img src="images/files/SalesAI/RFP.gif" alt="RFP generation &amp; canvas editing" style="width: 100%; border-radius: 6px; display: block;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/RFP.gif" alt="RFP generation &amp; canvas editing" style="width: 100%; border-radius: 6px; display: block;">
     <div class="cap" style="margin-top: 8px;">RFP generation &amp; canvas editing</div>
   </div>
   <div class="video-frame" style="flex: 1;">
-    <img src="images/files/SalesAI/Setting.gif" alt="Settings &amp; customization" style="width: 100%; border-radius: 6px; display: block;">
+    <img loading="lazy" decoding="async" src="images/files/SalesAI/Setting.gif" alt="Settings &amp; customization" style="width: 100%; border-radius: 6px; display: block;">
     <div class="cap" style="margin-top: 8px;">Settings &amp; customization</div>
   </div>
 </div>
@@ -461,11 +492,20 @@
 
 </div>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-    <span>© Yoomi Cha. All rights reserved.</span>
-    <span>2026</span>
+<div class="lets-talk" id="contact">
+  <div class="lt-card">
+    <h2>Let's talk</h2>
+    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
+    <div class="lt-actions">
+      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
+      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
+    </div>
   </div>
+</div>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
 </body>

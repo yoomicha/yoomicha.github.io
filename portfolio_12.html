@@ -1,144 +1,113 @@
-
-<!DOCTYPE HTML>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>YoomiCha Portfolio</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<link rel="stylesheet" href="assets/css/main.css" />
-<style>
-  :root{
-    --ink:#15171c;
-    --muted:#6b7280;
-    --rule:#e7e9ec;
-  }
-  nav.site-nav{
-    position:sticky; top:0; z-index:50;
-    background:rgba(255,255,255,.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--rule);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  }
-  nav.site-nav .nav-inner{
-    max-width:980px; margin:0 auto; padding:0 24px;
-    display:flex; align-items:center; justify-content:space-between;
-    height:60px;
-  }
-  nav.site-nav .brand{
-    text-decoration:none; font-size:15px; font-weight:700; color:var(--ink);
-  }
-  nav.site-nav ul{
-    margin:0; padding:0;
-    display:flex; gap:28px; list-style:none;
-    align-items:center;
-  }
-  nav.site-nav a{
-    text-decoration:none; font-size:14px; font-weight:500; color:var(--muted);
-    transition:color .15s ease;
-  }
-  nav.site-nav a:hover{color:var(--ink);}
-
-  .back-to-top{
-    position:fixed;
-    right:24px;
-    bottom:24px;
-    background:#fff;
-    border:1px solid var(--rule);
-    border-radius:999px;
-    padding:10px 16px;
-    font-size:13px;
-    font-weight:600;
-    color:var(--ink);
-    text-decoration:none;
-    box-shadow:0 8px 20px rgba(15,23,42,.08);
-    z-index:60;
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(8px);
-    transition:opacity .2s ease, transform .2s ease, border-color .15s ease;
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  }
-  .back-to-top.visible{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-  }
-  .back-to-top:hover{border-color:#d8dce1;}
-
-  body{
-    margin:0;
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:980px; margin:0 auto; padding:0 24px;}
-  .frame{margin:56px 0;}
-  .frame img{
-    width:100%; display:block; border-radius:10px;
-    border:1px solid var(--rule);
-    box-shadow:0 12px 28px rgba(15,23,42,.10);
-  }
-</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wisent Toolbox Web/Mobile | Yoomi Cha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+<style>
+  :root{ --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#0c60ff; --maxw:980px; }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:#fff; color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.6;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  nav.site-nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--rule);}
+  nav.site-nav .nav-inner{max-width:var(--maxw); margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:60px;}
+  nav.site-nav .brand{text-decoration:none; font-size:15px; font-weight:700; color:var(--ink);}
+  nav.site-nav ul{margin:0; padding:0; display:flex; gap:28px; list-style:none; align-items:center;}
+  nav.site-nav a{text-decoration:none; font-size:14px; font-weight:500; color:var(--muted); transition:color .15s ease;}
+  nav.site-nav a:hover{color:var(--ink);}
+  nav.site-nav a.nav-cta{color:var(--ink); font-weight:600; border:1px solid var(--rule); border-radius:999px; padding:6px 14px;}
+  .back{display:inline-block; margin:40px 0 0; font-size:14px; font-weight:600; color:var(--accent); text-decoration:none;}
+  .hero{padding-top:20px;}
+  .hero .co{font-size:13px; color:var(--muted); margin:0 0 6px;}
+  .hero .co b{color:var(--ink);}
+  .hero h1{font-size:clamp(28px,4vw,40px); font-weight:800; letter-spacing:-0.01em; margin:0; line-height:1.15;}
+  .frame{margin:40px 0 0;}
+  .frame img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--rule); box-shadow:0 12px 28px rgba(15,23,42,.10);}
+  .back-to-top{position:fixed; right:24px; bottom:24px; background:#fff; border:1px solid var(--rule); border-radius:999px; padding:10px 16px; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; box-shadow:0 8px 20px rgba(15,23,42,.08); z-index:60; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease;}
+  .back-to-top.visible{opacity:1; visibility:visible; transform:translateY(0);}
+</style>
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
+</style>
+<style>.lets-talk,.site-footer{max-width:980px;}</style>
 </head>
+<body id="top">
 
-
-							<!-- Nav -->
 <nav id="nav" class="site-nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">Yoomi Cha</a>
     <ul>
-      <li><a href="work.html">Work</a></li>
+      <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
   </div>
 </nav>
-						</div>
 
-
-
-		<!-- Main -->
-
-
-					<div class="wrap">
+<div class="wrap">
+  <a class="back" href="work.html">← All projects</a>
+  <div class="hero">
+    <p class="co"><b>Samsung Techwin</b> · Senior UX Designer</p>
+    <h1>Wisent Toolbox Web/Mobile</h1>
+  </div>
   <div class="frame">
-    <img src="portfolio/pic12.png" alt="">
+    <img src="portfolio/pic12.png" alt="Wisent Toolbox Web/Mobile case study" decoding="async">
   </div>
 </div>
 
+<div class="lets-talk" id="contact">
+  <div class="lt-card">
+    <h2>Let's talk</h2>
+    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
+    <div class="lt-actions">
+      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
+      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
+</footer>
 
-						<!-- Footer -->
-
-            <footer>
-  							<ul class="copyright" align="center">
-  							&copy;YoomiCha. All rights reserved
-  							</ul>
-  					</footer>
-
-		 </div>
-
-		<!-- Scripts -->
-
-      <script src="assets/js/jquery.min.js"></script>
-		  <script src="assets/js/skel.min.js"></script>
-		  <script src="assets/js/util.js"></script>
-		  <!--[if lte IE 8]><script src="assets/js/ie/respond.min.js"></script><![endif]-->
-			<script src="assets/js/main.js"></script>
-
-  
-<a class="back-to-top" id="back-to-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to Top</a>
-
+<a class="back-to-top" id="back-to-top" href="#top">↑ Back to Top</a>
 <script>
   var backToTop = document.getElementById('back-to-top');
-  window.addEventListener('scroll', function(){
-    if (window.scrollY > 400) {
-      backToTop.classList.add('visible');
-    } else {
-      backToTop.classList.remove('visible');
-    }
-  });
+  window.addEventListener('scroll', function(){ backToTop.classList.toggle('visible', window.scrollY > 400); });
 </script>
 
 </body>
