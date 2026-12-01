@@ -29,8 +29,9 @@
   section + section{padding-top:56px;}
 
   /* ---------- Highlights ---------- */
-  .highlights{display:flex; flex-direction:column; gap:56px;}
+  .highlights{display:flex; flex-direction:column; gap:0; padding-bottom:72px; border-bottom:1px solid var(--rule);}
   .feature-card{display:block;}
+  .feature-card + .feature-card{margin-top:72px; padding-top:72px; border-top:1px solid var(--rule);}
   .feature-card .thumb{overflow:hidden; background:#f3f4f6; border:1px solid var(--rule); border-radius:10px;}
   .feature-card .thumb img{width:100%; display:block; transition:transform .25s ease;}
   .feature-card:hover .thumb img{transform:scale(1.01);}
@@ -42,6 +43,7 @@
   .one-liner{font-size:16px; color:var(--ink); margin:0 0 10px; max-width:720px;}
   .before-after{display:inline-block; font-size:13px; font-weight:600; color:#3a2a5c; background:#f3effa; border-radius:999px; padding:5px 12px; margin:0 0 16px;}
   .before-after span{color:var(--accent); margin:0 4px;}
+  .lock-mini{font-size:11px; margin-left:4px; vertical-align:1px;}
   .lock-badge{display:inline-block; margin-left:8px; padding:2px 8px; border:1px solid var(--rule); border-radius:999px; font-size:11px; font-weight:600; color:var(--muted); vertical-align:4px;}
 
   .outcomes{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding-top:16px; border-top:1px solid var(--rule);}
@@ -669,7 +671,7 @@
         <div class="thumb"><img src="images/pic16.webp" alt="Renewal Risk 2.0"></div>
         <div class="feature-body">
           <p class="feature-co"><b>Cisco</b> · Senior Product Designer, Design &amp; Research Lead · 2023–2024</p>
-          <h3>Renewal Risk 2.0</h3>
+          <h3>Renewal Risk 2.0 <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
           <p class="one-liner">Turned an AI risk score sellers ignored into a trusted, actionable workflow for 5,000+ sellers.</p>
           <p class="before-after">Hidden deal widget <span>→</span> Console Home for every seller</p>
           <div class="outcomes">
@@ -685,7 +687,7 @@
         <div class="thumb"><img src="images/pic18.webp" alt="Cisco Sales AI Assistant" loading="lazy" decoding="async"></div>
         <div class="feature-body">
           <p class="feature-co"><b>Cisco</b> · Senior Product Designer · 2024–2025</p>
-          <h3>Sales AI Assistant</h3>
+          <h3>Sales AI Assistant <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
           <p class="one-liner">Turned an ambiguous “AI for sellers” brief into a 4-sprint chat MVP and a workspace vision to replace 30+ tools.</p>
           <p class="before-after">30+ scattered tools <span>→</span> one assistant inside the sales console</p>
           <div class="outcomes">
@@ -726,7 +728,7 @@
     </a>
     <a class="explore-row" href="portfolio_19.html">
       <span class="award">Top 10 Finalist</span>
-      <span><b>Cisco AI Hackathon 2025</b> · Company-wide AI hackathon, demo and submission deck</span>
+      <span><b>Cisco AI Hackathon 2025</b> 🔒 · Company-wide AI hackathon, demo and submission deck</span>
       <span class="arrow">→</span>
     </a>
   </section>
@@ -736,32 +738,32 @@
     <div class="pw-grid">
       <a class="pw-card" href="portfolio_20.html">
         <div class="thumb"><img src="images/pic20.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>C360/O360 AI Assistant</h3>
+        <h3>C360/O360 AI Assistant <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Cisco</b> · 2025</p>
       </a>
       <a class="pw-card" href="portfolio_21.html">
         <div class="thumb"><img src="images/pic21.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Security MFA Bypass Request</h3>
+        <h3>Security MFA Bypass Request <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Cisco</b> · 2026</p>
       </a>
       <a class="pw-card" href="portfolio_17.html">
         <div class="thumb"><img src="images/pic17.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Next-Gen Renewals Console</h3>
+        <h3>Next-Gen Renewals Console <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Cisco</b> · 2023–2024</p>
       </a>
       <a class="pw-card" href="portfolio_1.html">
         <div class="thumb"><img src="images/pic01.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Trio 8300 Conference Phone</h3>
+        <h3>Trio 8300 Conference Phone <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Poly</b> · Shipped 2019</p>
       </a>
       <a class="pw-card" href="portfolio_13.html">
         <div class="thumb"><img src="images/pic13.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Smart Security Manager</h3>
+        <h3>Smart Security Manager <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Samsung Techwin</b></p>
       </a>
       <a class="pw-card" href="portfolio_12.html">
         <div class="thumb"><img src="images/pic12.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Wisent Toolbox Web/Mobile</h3>
+        <h3>Wisent Toolbox Web/Mobile <span class="lock-mini" title="Password protected">🔒</span></h3>
         <p><b>Samsung Techwin</b></p>
       </a>
     </div>
@@ -769,8 +771,8 @@
     <details class="archive">
       <summary>Archive — earlier Samsung work, grad school &amp; internship projects (12)</summary>
       <ul>
-        <li><a href="portfolio_14.html">SSM Module Type</a><span>Samsung Techwin</span></li>
-        <li><a href="portfolio_15.html">Vertical Market Solution</a><span>Samsung Techwin</span></li>
+        <li><a href="portfolio_14.html">SSM Module Type 🔒</a><span>Samsung Techwin</span></li>
+        <li><a href="portfolio_15.html">Vertical Market Solution 🔒</a><span>Samsung Techwin</span></li>
         <li><a href="portfolio_2.html">Opioid Overdose Prevention</a><span>UT Austin · UXPA 2018</span></li>
         <li><a href="portfolio_3.html">Research for a Dual Screen Device</a><span>UT Austin · with Dell</span></li>
         <li><a href="portfolio_10.html">Eye Tracking Experiment Research</a><span>UT Austin</span></li>

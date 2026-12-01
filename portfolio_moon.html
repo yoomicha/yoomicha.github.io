@@ -276,11 +276,11 @@
   function moonCheck(e){
     e.preventDefault();
     var v=document.getElementById('pw-input').value.trim();
-    if(v===MOON_PASSWORD){ try{sessionStorage.setItem('moonUnlocked','1');}catch(_){} moonUnlock(); }
+    if(v===MOON_PASSWORD){ try{sessionStorage.setItem('moonUnlocked','1'); sessionStorage.setItem('yoomiUnlocked','1');}catch(_){} moonUnlock(); }
     else { document.getElementById('pw-err').textContent='Incorrect password. Please try again.'; }
   }
   document.addEventListener('DOMContentLoaded', function(){
-    try{ if(sessionStorage.getItem('moonUnlocked')==='1'){ moonUnlock(); return; } }catch(_){}
+    try{ if(sessionStorage.getItem('moonUnlocked')==='1' || sessionStorage.getItem('yoomiUnlocked')==='1'){ moonUnlock(); return; } }catch(_){}
     var i=document.getElementById('pw-input'); if(i) i.focus();
   });
 </script>
