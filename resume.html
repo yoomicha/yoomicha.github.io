@@ -1217,5 +1217,27 @@
     function u(){ t.classList.toggle('visible', window.scrollY > 400); }
     window.addEventListener('scroll', u, {passive:true}); u(); })();
 </script>
+
+<!-- NAV + PAGER STYLE (all pages) -->
+<style>
+  /* Contact button: centered text, same font/size/weight as Projects · Résumé · About */
+  .js-open-contact{display:inline-flex !important; align-items:center; justify-content:center;
+    height:34px; padding:0 14px !important; box-sizing:border-box; line-height:1 !important;
+    font-size:14px !important; font-weight:600 !important; border-bottom-width:1px;}
+  .js-open-contact .nav-contact-ico{line-height:1; gap:6px;}
+  .site-header .sh-nav a:not(.sh-cta){padding-top:4px;}
+
+  /* Case-study top bar: dark purple, text styled like the landing page */
+  nav.site-nav{background:rgba(26,16,48,.96) !important; border-bottom:1px solid rgba(255,255,255,.08) !important;}
+  nav.site-nav .brand{color:#fff !important;}
+  nav.site-nav a{font-size:14px; font-weight:600 !important; color:#a996c4 !important;}
+  nav.site-nav a:hover{color:#fff !important;}
+  nav.site-nav a.nav-cta{color:#fff !important; border:1px solid rgba(255,255,255,.35) !important;}
+  nav.site-nav a.nav-cta:hover{background:rgba(255,255,255,.1);}
+
+  /* Previous / Next: no outline, hover changes the text only */
+  .proj-pager a{border:none !important; background:none !important; padding:12px 0 !important;}
+  .proj-pager a:hover .pp-title, .proj-pager a:hover .pp-label{color:#5b3fd1;}
+</style>
 </body>
 </html>
