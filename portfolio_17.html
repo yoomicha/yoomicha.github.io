@@ -172,7 +172,7 @@
       <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="#contact" class="nav-cta js-open-contact" onclick="ycOpenMore(); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
+      <li><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact<span class="caret" aria-hidden="true">▾</span></span></a></li>
     </ul>
   </div>
 </nav>
@@ -248,52 +248,57 @@
 </script>
 
 
-<!-- CONTACT BUBBLE (replaces the bottom "Let's talk" box) -->
+
+<!-- CONTACT DROPDOWN (opens from the top Contact button) -->
 <style>
-  #yc-more{position:fixed; left:24px; bottom:24px; z-index:9999; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
-  #yc-more-btn{
-    width:48px; height:48px; border-radius:999px; cursor:pointer; padding:0;
-    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
-    box-shadow:0 8px 24px rgba(26,16,48,.18);
-    display:flex; align-items:center; justify-content:center;
-    transition:transform .15s ease, background .15s ease;
+  #yc-contact-dd{
+    position:fixed; z-index:10001; display:none; min-width:240px;
+    background:#fff; border:1px solid #e4dcf2; border-radius:12px; padding:6px;
+    box-shadow:0 16px 40px rgba(26,16,48,.22);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   }
-  #yc-more-btn:hover{transform:translateY(-1px); background:#f6f2fc;}
-  #yc-more.open #yc-more-btn{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
-  #yc-more-menu{position:absolute; left:calc(100% + 10px); bottom:4px; display:none; gap:8px; white-space:nowrap;}
-  #yc-more.open #yc-more-menu{display:flex;}
-  #yc-more-menu a{
-    display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 15px; box-sizing:border-box;
-    border-radius:999px; background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
-    font-size:13.5px; font-weight:600; text-decoration:none;
-    box-shadow:0 8px 24px rgba(26,16,48,.14);
+  #yc-contact-dd.open{display:block;}
+  #yc-contact-dd a{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px;
+    font-size:14px; font-weight:600; color:#15171c; text-decoration:none; border:none;
   }
-  #yc-more-menu a:hover{border-color:#5b3fd1; color:#5b3fd1;}
+  #yc-contact-dd a:hover{background:#f6f2fc; color:#5b3fd1;}
+  #yc-contact-dd a .sub{margin-left:auto; font-size:12px; font-weight:500; color:#9aa1ab;}
+  #yc-contact-dd a:hover .sub{color:#7a6a96;}
+  #yc-contact-dd .ico{width:18px; text-align:center; color:#5b3fd1;}
   .nav-contact-ico{display:inline-flex; align-items:center; gap:6px;}
   .nav-contact-ico svg{flex:none;}
+  .js-open-contact .caret{font-size:10px; margin-left:2px; opacity:.8; transition:transform .15s ease;}
+  .js-open-contact[aria-expanded="true"] .caret{transform:rotate(180deg);}
   .site-footer{margin-top:40px;}
-  @media (max-width:560px){ #yc-more-menu{flex-direction:column; left:0; bottom:58px;} }
 </style>
-<div id="yc-more">
-  <div id="yc-more-menu" role="menu" aria-label="Contact Yoomi">
-    <a role="menuitem" href="mailto:yoomi.g.cha@gmail.com">✉ Email</a>
-    <a role="menuitem" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a role="menuitem" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé ↓</a>
-  </div>
-  <button id="yc-more-btn" type="button" aria-label="Contact Yoomi" title="Contact" aria-expanded="false" aria-haspopup="true" onclick="ycToggleMore()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+<div id="yc-contact-dd" role="menu" aria-label="Contact Yoomi">
+  <a role="menuitem" href="mailto:yoomi.g.cha@gmail.com"><span class="ico">✉</span>Email<span class="sub">yoomi.g.cha@gmail.com</span></a>
+  <a role="menuitem" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener"><span class="ico">in</span>LinkedIn<span class="sub">↗</span></a>
+  <a role="menuitem" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener"><span class="ico">↓</span>Résumé<span class="sub">PDF</span></a>
 </div>
 <script>
-  window.ycToggleMore = function(force){
-    var m=document.getElementById('yc-more'), b=document.getElementById('yc-more-btn');
-    var open = (typeof force==='boolean') ? force : !m.classList.contains('open');
-    m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-  window.ycOpenMore = function(){ ycToggleMore(true); };
-  document.addEventListener('click', function(e){
-    var m=document.getElementById('yc-more');
-    if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('.js-open-contact'))) ycToggleMore(false);
-  });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') ycToggleMore(false); });
+  (function(){
+    var dd=document.getElementById('yc-contact-dd'), btn=null;
+    function place(){
+      var r=btn.getBoundingClientRect(), w=dd.offsetWidth;
+      var left=Math.min(r.right-w, window.innerWidth-w-12); left=Math.max(12,left);
+      dd.style.left=left+'px'; dd.style.top=(r.bottom+8)+'px';
+    }
+    window.ycToggleMore=function(force, el){
+      btn = el || btn || document.querySelector('.js-open-contact');
+      var open=(typeof force==='boolean')?force:!dd.classList.contains('open');
+      if(open){ dd.classList.add('open'); place(); } else { dd.classList.remove('open'); }
+      document.querySelectorAll('.js-open-contact').forEach(function(b){ b.setAttribute('aria-expanded', open?'true':'false'); });
+    };
+    window.ycOpenMore=function(el){ var isOpen=dd.classList.contains('open'); ycToggleMore(!isOpen, el); };
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target) && !(e.target.closest && e.target.closest('.js-open-contact'))) ycToggleMore(false);
+    });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') ycToggleMore(false); });
+    window.addEventListener('scroll', function(){ if(dd.classList.contains('open')) place(); }, {passive:true});
+    window.addEventListener('resize', function(){ if(dd.classList.contains('open')) place(); });
+  })();
 </script>
 </body>
 </html>
