@@ -994,14 +994,6 @@
   .site-header{position:sticky !important; top:0; z-index:50;}
   .site-header .sh-inner{padding-top:14px; padding-bottom:14px;}
 
-  @media (min-width:1200px){
-    /* Contact sits at the far right; About lines up with the content edge */
-    .site-header .sh-inner, .site-header .sh-nav, .hero-top{position:static !important;}
-    .site-header .sh-inner > div, .site-header .sh-nav a, .hero-top nav a{position:relative; z-index:1;}
-    .site-header .sh-nav a.sh-cta, .hero-top nav a.cta{position:absolute !important; right:32px; top:50%; transform:translateY(-50%); z-index:2;}
-    .hero-top nav a.cta{top:33px;}
-    nav.site-nav li.nav-contact-item{position:absolute; right:32px; top:50%; transform:translateY(-50%);}
-  }
 
   /* Phones: Contact becomes an envelope icon so the whole menu fits on one line */
   @media (max-width:600px){
