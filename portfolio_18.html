@@ -362,7 +362,7 @@
       <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <li><a href="#contact" class="nav-cta js-open-contact" onclick="ycOpenMore(); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
     </ul>
   </div>
 </nav>
@@ -542,21 +542,58 @@
 
 </div>
 
-<div class="lets-talk" id="contact">
-  <div class="lt-card">
-    <h2>Let's talk</h2>
-    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
-    <div class="lt-actions">
-      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
-      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
-    </div>
-  </div>
-</div>
 <footer class="site-footer">
   <span>© 2026 Yoomi Cha</span>
   <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
 
+
+<!-- CONTACT BUBBLE (replaces the bottom "Let's talk" box) -->
+<style>
+  #yc-more{position:fixed; left:24px; bottom:24px; z-index:9999; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+  #yc-more-btn{
+    width:48px; height:48px; border-radius:999px; cursor:pointer; padding:0;
+    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
+    box-shadow:0 8px 24px rgba(26,16,48,.18);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .15s ease, background .15s ease;
+  }
+  #yc-more-btn:hover{transform:translateY(-1px); background:#f6f2fc;}
+  #yc-more.open #yc-more-btn{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+  #yc-more-menu{position:absolute; left:calc(100% + 10px); bottom:4px; display:none; gap:8px; white-space:nowrap;}
+  #yc-more.open #yc-more-menu{display:flex;}
+  #yc-more-menu a{
+    display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 15px; box-sizing:border-box;
+    border-radius:999px; background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
+    font-size:13.5px; font-weight:600; text-decoration:none;
+    box-shadow:0 8px 24px rgba(26,16,48,.14);
+  }
+  #yc-more-menu a:hover{border-color:#5b3fd1; color:#5b3fd1;}
+  .nav-contact-ico{display:inline-flex; align-items:center; gap:6px;}
+  .nav-contact-ico svg{flex:none;}
+  .site-footer{margin-top:40px;}
+  @media (max-width:560px){ #yc-more-menu{flex-direction:column; left:0; bottom:58px;} }
+</style>
+<div id="yc-more">
+  <div id="yc-more-menu" role="menu" aria-label="Contact Yoomi">
+    <a role="menuitem" href="mailto:yoomi.g.cha@gmail.com">✉ Email</a>
+    <a role="menuitem" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a role="menuitem" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+  </div>
+  <button id="yc-more-btn" type="button" aria-label="Contact Yoomi" title="Contact" aria-expanded="false" aria-haspopup="true" onclick="ycToggleMore()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+</div>
+<script>
+  window.ycToggleMore = function(force){
+    var m=document.getElementById('yc-more'), b=document.getElementById('yc-more-btn');
+    var open = (typeof force==='boolean') ? force : !m.classList.contains('open');
+    m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  window.ycOpenMore = function(){ ycToggleMore(true); };
+  document.addEventListener('click', function(e){
+    var m=document.getElementById('yc-more');
+    if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('.js-open-contact'))) ycToggleMore(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') ycToggleMore(false); });
+</script>
 </body>
 </html>
