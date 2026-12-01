@@ -374,7 +374,7 @@
       <li><a href="work.html">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
+      <li class="nav-contact-item"><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
     </ul>
   </div>
 </nav>
@@ -679,6 +679,33 @@
   /* Previous / Next: no outline, hover changes the text only */
   .proj-pager a{border:none !important; background:none !important; padding:12px 0 !important;}
   .proj-pager a:hover .pp-title, .proj-pager a:hover .pp-label{color:#5b3fd1;}
+</style>
+
+<!-- HEADER LAYOUT (all pages) -->
+<style>
+  /* Projects / Résumé / About: compact header that stays on top while scrolling */
+  .site-header{position:sticky !important; top:0; z-index:50;}
+  .site-header .sh-inner{padding-top:14px; padding-bottom:14px;}
+
+  @media (min-width:1200px){
+    /* Contact sits at the far right; About lines up with the content edge */
+    .site-header .sh-inner, .site-header .sh-nav, .hero-top{position:static !important;}
+    .site-header .sh-inner > div, .site-header .sh-nav a, .hero-top nav a{position:relative; z-index:1;}
+    .site-header .sh-nav a.sh-cta, .hero-top nav a.cta{position:absolute !important; right:32px; top:50%; transform:translateY(-50%); z-index:2;}
+    .hero-top nav a.cta{top:33px;}
+    nav.site-nav li.nav-contact-item{position:absolute; right:32px; top:50%; transform:translateY(-50%);}
+  }
+
+  /* Phones: Contact becomes an envelope icon so the whole menu fits on one line */
+  @media (max-width:600px){
+    nav.site-nav .nav-inner{padding:0 16px !important;}
+    nav.site-nav ul{gap:16px !important;}
+    nav.site-nav .brand{white-space:nowrap;}
+    .js-open-contact{width:34px; padding:0 !important; justify-content:center;}
+    .js-open-contact .nav-contact-ico{gap:0; font-size:0;}
+    .js-open-contact .nav-contact-ico svg{width:16px; height:16px;}
+    .site-header .sh-nav, .hero-top nav{gap:18px !important;}
+  }
 </style>
 </body>
 </html>
