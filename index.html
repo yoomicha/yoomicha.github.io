@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.png" type="image/x-icon" />
 <style>
   :root{
-    --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#0c60ff;
+    --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#5b3fd1;
     --hero-muted:#d9cdee; --hero-faint:#a996c4;
   }
   *{box-sizing:border-box;}
@@ -583,6 +583,8 @@
   .card .thumb{aspect-ratio:16/10; overflow:hidden; border:1px solid var(--rule); background:#f3f4f6; border-radius:10px;}
   .card .thumb img{width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .25s ease;}
   .card:hover .thumb img{transform:scale(1.02);}
+  .card:hover .thumb{border-color:#c9b8ee;}
+  .card:hover h3{color:#5b3fd1;}
   .card .co{font-size:12px; font-weight:600; color:var(--muted); margin:14px 0 4px;}
   .card .co b{color:var(--ink);}
   .card h3 .lock{font-size:12px; vertical-align:2px;}
@@ -771,7 +773,7 @@
   }
   .yc-msg{font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:86%;}
   .yc-msg.yc-bot{background:#332654; color:#e9e4f5; align-self:flex-start; border-bottom-left-radius:3px;}
-  .yc-msg.yc-user{background:#0c60ff; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+  .yc-msg.yc-user{background:#5b3fd1; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
   .yc-quick-replies{display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px; background:#201535;}
   .yc-quick-replies button{
     background:#2a2045; color:#d9cdee; border:1px solid rgba(255,255,255,.12);
@@ -790,7 +792,7 @@
   }
   .yc-chat-input-row input::placeholder{color:#b8aed0;}
   .yc-chat-input-row button{
-    background:#0c60ff; color:#fff; border:none; border-radius:20px;
+    background:#5b3fd1; color:#fff; border:none; border-radius:20px;
     padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;
   }
   .yc-chat-input-row button:hover{filter:brightness(1.12);}

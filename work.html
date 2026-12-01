@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.png" type="image/x-icon" />
 <style>
   :root{
-    --bg:#ffffff; --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#0c60ff;
+    --bg:#ffffff; --ink:#15171c; --muted:#6b7280; --faint:#9aa1ab; --rule:#e7e9ec; --accent:#5b3fd1;
     --maxw:860px;
   }
   *{box-sizing:border-box;}
@@ -40,6 +40,8 @@
   .feature-co b{color:var(--ink);}
   .feature-body h3{font-size:22px; font-weight:800; letter-spacing:-0.01em; margin:0 0 6px;}
   .feature-card:hover h3{color:var(--accent);}
+  .feature-card:hover .thumb, .pw-card:hover .thumb, .explore-card:hover .thumb{border-color:#c9b8ee;}
+  .pw-card:hover h3{color:var(--accent);}
   .one-liner{font-size:16px; color:var(--ink); margin:0 0 10px; max-width:720px;}
   .before-after{display:inline-block; font-size:13px; font-weight:600; color:#3a2a5c; background:#f3effa; border-radius:999px; padding:5px 12px; margin:0 0 16px;}
   .before-after span{color:var(--accent); margin:0 4px;}
@@ -871,7 +873,7 @@
   }
   .yc-msg{font-size:13px; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:86%;}
   .yc-msg.yc-bot{background:#332654; color:#e9e4f5; align-self:flex-start; border-bottom-left-radius:3px;}
-  .yc-msg.yc-user{background:#0c60ff; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+  .yc-msg.yc-user{background:#5b3fd1; color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
   .yc-quick-replies{display:flex; flex-wrap:wrap; gap:6px; padding:0 16px 10px; background:#201535;}
   .yc-quick-replies button{
     background:#2a2045; color:#d9cdee; border:1px solid rgba(255,255,255,.12);
@@ -890,7 +892,7 @@
   }
   .yc-chat-input-row input::placeholder{color:#b8aed0;}
   .yc-chat-input-row button{
-    background:#0c60ff; color:#fff; border:none; border-radius:20px;
+    background:#5b3fd1; color:#fff; border:none; border-radius:20px;
     padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;
   }
   .yc-chat-input-row button:hover{filter:brightness(1.12);}
