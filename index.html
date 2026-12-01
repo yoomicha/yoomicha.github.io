@@ -524,6 +524,7 @@
   }
   @keyframes twinkle-subtle{ 0%,100%{opacity:.7;} 50%{opacity:.95;} }
   @keyframes twinkle-strong{ 0%,100%{opacity:.4;} 50%{opacity:.85;} }
+  @media (min-width:760px){ .hero{min-height:calc(100vh - 196px);} }
   .hero-top{
     position:relative; z-index:1;
     max-width:1000px; width:100%; margin:0 auto; padding:22px 24px 0;
@@ -646,7 +647,7 @@
       <a href="work.html">Projects</a>
       <a href="resume.html">Résumé</a>
       <a href="about.html">About</a>
-      <a href="#contact" class="cta">Contact</a>
+      <a href="#contact" class="cta" onclick="ycOpenMore()">Contact</a>
     </nav>
   </div>
 
@@ -659,7 +660,7 @@
         <span class="n">9</span>
         <span class="t"><strong>Security patents</strong>Inventor · US, China, Korea, PCT</span>
       </a>
-      <div class="contact-row">
+      <div class="contact-row" id="contact">
         <a class="primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
         <a href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé ↓</a>
@@ -698,17 +699,6 @@
   </div>
 </main>
 
-<div class="lets-talk" id="contact">
-  <div class="lt-card">
-    <h2>Let's talk</h2>
-    <p>Hiring for enterprise SaaS or AI product design? I'd love to hear what you're building.</p>
-    <div class="lt-actions">
-      <a class="lt-btn primary" href="mailto:yoomi.g.cha@gmail.com">✉ yoomi.g.cha@gmail.com</a>
-      <a class="lt-btn" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="lt-btn" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé (PDF) ↓</a>
-    </div>
-  </div>
-</div>
 <footer class="site-footer">
   <span>© 2026 Yoomi Cha</span>
   <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
@@ -731,7 +721,7 @@
   #yc-chat-launcher:hover{transform:translateY(-1px);}
   @media (max-width:480px){ #yc-chat-launcher .yc-label{display:none;} #yc-chat-launcher{padding:0 14px;} }
   #yc-chat-hint{
-    position:fixed; bottom:84px; left:24px; z-index:9999;
+    position:fixed; bottom:140px; left:24px; z-index:9999;
     max-width:260px; background:#fff; color:#15171c;
     border-radius:12px; padding:12px 34px 12px 14px;
     font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -743,9 +733,9 @@
   #yc-chat-hint::after{content:""; position:absolute; left:28px; bottom:-6px; width:12px; height:12px; background:#fff; transform:rotate(45deg);}
   #yc-chat-hint button{position:absolute; top:6px; right:8px; background:none; border:none; cursor:pointer; color:#6b7280; font-size:14px;}
   #yc-chat-panel{
-    position:fixed; bottom:84px; left:24px; z-index:9999;
+    position:fixed; bottom:140px; left:24px; z-index:9999;
     width:320px; max-width:calc(100vw - 48px);
-    height:420px; max-height:calc(100vh - 140px);
+    height:420px; max-height:calc(100vh - 196px);
     background:#1a1030;
     border:1px solid rgba(255,255,255,.1);
     border-radius:14px;
@@ -797,6 +787,56 @@
   .yc-chat-input-row button:hover{filter:brightness(1.12);}
 </style>
 
+
+<style>
+  #yc-more{position:fixed; left:24px; bottom:84px; z-index:9999; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+  #yc-more-btn{
+    width:48px; height:48px; border-radius:999px; cursor:pointer;
+    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
+    box-shadow:0 8px 24px rgba(26,16,48,.18);
+    font-size:22px; font-weight:800; line-height:1; letter-spacing:1px;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .15s ease, background .15s ease;
+  }
+  #yc-more-btn:hover{transform:translateY(-1px); background:#f6f2fc;}
+  #yc-more.open #yc-more-btn{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+  #yc-more-menu{
+    position:absolute; left:58px; bottom:0;
+    display:none; gap:8px; white-space:nowrap;
+  }
+  #yc-more.open #yc-more-menu{display:flex;}
+  #yc-more-menu a{
+    display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 15px; box-sizing:border-box;
+    border-radius:999px; background:#fff; color:#3a2a5c; border:1px solid #e4dcf2;
+    font-size:13.5px; font-weight:600; text-decoration:none;
+    box-shadow:0 8px 24px rgba(26,16,48,.14);
+  }
+  #yc-more-menu a:hover{border-color:#5b3fd1; color:#5b3fd1;}
+  @media (max-width:560px){
+    #yc-more-menu{flex-direction:column; left:0; bottom:58px;}
+  }
+</style>
+<div id="yc-more">
+  <div id="yc-more-menu" role="menu" aria-label="Contact Yoomi">
+    <a role="menuitem" href="mailto:yoomi.g.cha@gmail.com">✉ Email</a>
+    <a role="menuitem" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a role="menuitem" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener">Résumé ↓</a>
+  </div>
+  <button id="yc-more-btn" type="button" aria-label="More ways to reach Yoomi" aria-expanded="false" aria-haspopup="true" onclick="ycToggleMore()">⋯</button>
+</div>
+<script>
+  window.ycToggleMore = function(force){
+    var m=document.getElementById('yc-more'), b=document.getElementById('yc-more-btn');
+    var open = (typeof force==='boolean') ? force : !m.classList.contains('open');
+    m.classList.toggle('open', open); b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  window.ycOpenMore = function(){ ycToggleMore(true); };
+  document.addEventListener('click', function(e){
+    var m=document.getElementById('yc-more');
+    if (m && !m.contains(e.target) && !(e.target.closest && e.target.closest('a[href="#contact"]'))) ycToggleMore(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') ycToggleMore(false); });
+</script>
 <div id="yc-chat-hint" role="status">Hi! I can answer quick questions about Yoomi's projects, patents, or how to reach her.<button type="button" aria-label="Dismiss" onclick="ycHideHint()">✕</button></div>
 <button id="yc-chat-launcher" type="button" onclick="ycToggleChat()" aria-label="Ask about Yoomi's work"><span class="yc-ico" aria-hidden="true">💬</span><span class="yc-label">Ask about my work</span></button>
 
