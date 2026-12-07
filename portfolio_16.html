@@ -128,6 +128,14 @@
 
   .next-project{display:flex; justify-content:flex-end; margin:40px 0 0;}
   .next-project a{color:var(--accent); font-weight:600; text-decoration:none;}
+  .hero-shots{display:grid; grid-template-columns:0.9fr 1.365fr; gap:20px; margin:0 0 36px; align-items:start;}
+  .hero-shots figure{margin:0;}
+  .hero-shots img{width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--rule); box-shadow:0 12px 28px rgba(26,16,48,.10);}
+  .hero-shots figcaption{font-size:13px; color:var(--faint); margin-top:8px;}
+  @media (max-width:700px){ .hero-shots{grid-template-columns:1fr;} }
+  .learn h3{font-size:18px; font-weight:700; margin:0 0 6px; color:var(--ink);}
+  .learn p{margin:0 0 28px;}
+  .learn p:last-child{margin-bottom:0;}
 </style>
 
 <style>
@@ -245,15 +253,26 @@
     <dl>
       <dt>Problem</dt><dd>Sellers ignored an AI renewal-risk score because they didn't trust it.</dd>
       <dt>What I did</dt><dd>Reframed my study around trust, ran 10 global sessions, and redesigned the score to show its drivers, data source, and next steps.</dd>
-      <dt>Result</dt><dd>Risk moved to the Console Home for 5,000+ sellers; 100% of participants passed UAT; in-product guidance was added to the roadmap.</dd>
+      <dt>Result</dt><dd>Contributed to +5% renewal ARR; risk moved to the Home for 5,000+ sellers; rated 4.6/5 for usefulness.</dd>
     </dl>
   </div>
 
+  <div class="hero-shots">
+    <figure>
+      <img src="images/files/RenewalRisk/renewals-console-home.webp" width="538" height="598" alt="Renewals Console Home showing renewal risk across a seller's whole portfolio">
+      <figcaption>Risk on every seller's Home, across the whole portfolio</figcaption>
+    </figure>
+    <figure>
+      <img src="images/files/RenewalRisk/compare-2.webp" width="1298" height="951" alt="Connected Insights showing risk drivers, status, and recommended next steps for a renewal">
+      <figcaption>Connected Insights: why a deal is flagged and what to do next</figcaption>
+    </figure>
+  </div>
+
   <div class="stat-row">
+    <div class="stat"><div class="num">+5%</div><div class="label">renewal ARR the launch contributed to, 2024–2025</div></div>
+    <div class="stat"><div class="num">4.6/5</div><div class="label">usefulness rating for the redesigned insights</div></div>
     <div class="stat"><div class="num">5,000+</div><div class="label">sellers now see risk on their Home</div></div>
     <div class="stat"><div class="num">$200M+</div><div class="label">renewal portfolio made visible, 150+ countries</div></div>
-    <div class="stat"><div class="num">4.6/5</div><div class="label">usefulness rating for the redesigned insights</div></div>
-    <div class="stat"><div class="num">+5%</div><div class="label">renewal ARR in 2024–2025, after launch</div></div>
   </div>
 
   <div style="width:100%; margin:0 auto 40px;">
@@ -423,7 +442,7 @@
           <span class="quote-author">— Participant 1, RM</span>
         </div>
         <p>The obvious fix was in-app guidance, but the platform had none at launch. This was the hardest part: I couldn't design my way out of it in time.</p>
-        <p>So I partnered with PM and Business Operations on a <strong>phased geo-rollout with short video trainings</strong>, instead of an enterprise-wide training program. Then I used the research to make the case for a permanent <strong>in-product guidance framework</strong>, a "What's New" walkthrough on login, which was added to the next quarter's roadmap.</p>
+        <p>So I partnered with PM and Business Operations on a <strong>phased geo-rollout with short video trainings</strong>, so it launched without an enterprise-wide training program. Then I used the research to make the case for a permanent <strong>in-product guidance framework</strong>, a "What's New" walkthrough on login, which was added to the next quarter's roadmap.</p>
       </div>
       <figure>
         <img src="images/files/ConnectedInsights/rec_3.webp" alt="Proposed What's New onboarding pattern" width="1800" height="1280" loading="lazy" decoding="async">
@@ -454,12 +473,15 @@
   <!-- ===================== WHAT I LEARNED ===================== -->
   <section class="tight" style="padding-bottom:0;">
     <p class="eyebrow">What I Learned</p>
-    <h2 class="section-title">Designing scalability and trust, not just a pop-up</h2>
+    <h2 class="section-title">Designing trust, not just a pop-up</h2>
     <hr class="rule" />
-    <div class="prose">
-      <p>This project taught me that my role is not just to design what the PM asks for. I can also suggest a better direction for users, test it, and use the results to support my design decisions.</p>
-      <p>We also discovered a bigger user need through testing that we hadn't noticed before. That taught me how valuable even small validation sessions can be.</p>
-      <p>I also learned how to use prototypes and usability testing to get stakeholders aligned and guide the design direction.</p>
+    <div class="prose learn">
+      <h3>Trust is a design problem, not just a model problem.</h3>
+      <p>The model was working, but sellers still didn't act on it. What changed their behavior was seeing the drivers, the data source, and a clear next step. For AI products, I now test whether users believe the output, not just whether they can use the screen.</p>
+      <h3>Test the real question, not just the planned one.</h3>
+      <p>I came in to validate a layout and found a trust problem a few sessions in. Shifting the study mid-way changed the whole direction. Now I leave room in every study for the question I didn't plan to ask.</p>
+      <h3>Adoption is part of the design.</h3>
+      <p>When I couldn't ship in-app guidance in time, I worked with PM and Business Operations on a phased rollout and made the case for a guidance framework on the roadmap. Shipping the screen isn't the finish line. I plan how people will learn it, too.</p>
     </div>
   </section>
 
