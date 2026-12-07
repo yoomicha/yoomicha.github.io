@@ -644,6 +644,28 @@
   .site-footer a:hover{text-decoration:underline;}
 </style>
 
+<style>
+  /* More from Cisco, Poly & Samsung: one-row gallery, archive continues to the right */
+  .g-head{display:flex; justify-content:space-between; align-items:center; margin:0 0 20px;}
+  .g-btns{display:flex; gap:8px;}
+  .g-btns button{width:32px; height:32px; border-radius:999px; border:1px solid #e4dcf2; background:#fff; color:#3a2a5c; font-size:18px; line-height:1; cursor:pointer;}
+  .g-btns button:hover{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+  .g-wrap{position:relative;}
+  .g-wrap::after{content:""; position:absolute; top:0; right:-24px; bottom:12px; width:32px; pointer-events:none; background:linear-gradient(90deg, rgba(255,255,255,0), #fff);}
+  .g-strip{display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:12px; scrollbar-width:thin;}
+  .g-card{flex:0 0 calc((100% - 70px) / 6); scroll-snap-align:start; text-decoration:none; color:inherit;}
+  .g-thumb{aspect-ratio:4/3; overflow:hidden; border:1px solid #e7e9ec; border-radius:8px; background:#f3f4f6; transition:transform .15s ease, border-color .15s ease;}
+  .g-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .g-card:hover .g-thumb{transform:translateY(-2px); border-color:#c9b8ee;}
+  .g-card h3{font-size:12.5px; font-weight:700; line-height:1.3; margin:8px 0 2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .g-card:hover h3{color:#5b3fd1;}
+  .g-card p{font-size:11px; color:#6b7280; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .g-arch .g-thumb{filter:saturate(.6); opacity:.85;}
+  .g-arch:hover .g-thumb{filter:none; opacity:1;}
+  .g-divider{flex:0 0 auto; display:flex; align-items:flex-start; padding:0 6px 0 4px;}
+  .g-divider span{writing-mode:vertical-rl; transform:rotate(180deg); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#9aa1ab; border-left:1px solid #e4dcf2; padding-left:8px; height:90px; display:flex; align-items:center; justify-content:center;}
+  @media (max-width:700px){ .g-card{flex-basis:132px;} .g-btns{display:none;} }
+</style>
 </head>
 <body id="top">
 
@@ -689,13 +711,13 @@
         <div class="feature-body">
           <p class="feature-co"><b>Cisco</b> · Senior Product Designer · 2024–2025</p>
           <h3>Sales AI Assistant <span class="lock-badge" title="Password protected">🔒 Password</span></h3>
-          <p class="one-liner">Turned an ambiguous “AI for sellers” brief into a 4-sprint chat MVP and a workspace vision to replace 30+ tools.</p>
+          <p class="one-liner">Helped turn an ambiguous “AI for sellers” brief into 4 core use cases, a chat MVP proposal, and a workspace vision beyond chat.</p>
           <p class="before-after">30+ scattered tools <span>→</span> one assistant inside the sales console</p>
           <div class="outcomes">
             <div class="oc"><div class="oc-num">100+ → 4</div><div class="oc-label">AI use cases focused into core use cases</div></div>
-            <div class="oc"><div class="oc-num">4 sprints</div><div class="oc-label">chat MVP shaped through rapid testing</div></div>
-            <div class="oc"><div class="oc-num">62,000+</div><div class="oc-label">channel partners in the selling motion</div></div>
-            <div class="oc"><div class="oc-num">20%</div><div class="oc-label">of seller time targeted (projected)</div></div>
+            <div class="oc"><div class="oc-num">7</div><div class="oc-label">post-MVP features prototyped and tested</div></div>
+            <div class="oc"><div class="oc-num">~20%</div><div class="oc-label">of seller time spent searching (the problem)</div></div>
+            <div class="oc"><div class="oc-num">2</div><div class="oc-label">design systems updated (Magnetic + internal library)</div></div>
           </div>
         </div>
       </a>
@@ -735,57 +757,36 @@
   </section>
 
   <section>
-    <p class="section-heading">More from Cisco, Poly &amp; Samsung</p>
-    <div class="pw-grid">
-      <a class="pw-card" href="portfolio_20.html">
-        <div class="thumb"><img src="images/pic20.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>C360/O360 AI Assistant <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Cisco</b> · 2025</p>
-      </a>
-      <a class="pw-card" href="portfolio_21.html">
-        <div class="thumb"><img src="images/pic21.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Security MFA Bypass Request <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Cisco</b> · 2026</p>
-      </a>
-      <a class="pw-card" href="portfolio_17.html">
-        <div class="thumb"><img src="images/pic17.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Next-Gen Renewals Console <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Cisco</b> · 2023–2024</p>
-      </a>
-      <a class="pw-card" href="portfolio_1.html">
-        <div class="thumb"><img src="images/pic01.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Trio 8300 Conference Phone <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Poly</b> · Shipped 2019</p>
-      </a>
-      <a class="pw-card" href="portfolio_13.html">
-        <div class="thumb"><img src="images/pic13.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Smart Security Manager <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Samsung Techwin</b></p>
-      </a>
-      <a class="pw-card" href="portfolio_12.html">
-        <div class="thumb"><img src="images/pic12.webp" alt="" loading="lazy" decoding="async"></div>
-        <h3>Wisent Toolbox Web/Mobile <span class="lock-mini" title="Password protected">🔒</span></h3>
-        <p><b>Samsung Techwin</b></p>
-      </a>
+    <div class="g-head">
+      <p class="section-heading" style="margin:0">More from Cisco, Poly &amp; Samsung</p>
+      <div class="g-btns">
+        <button type="button" aria-label="Scroll left" onclick="document.getElementById('gstrip').scrollBy({left:-440,behavior:'smooth'})">‹</button>
+        <button type="button" aria-label="Scroll right" onclick="document.getElementById('gstrip').scrollBy({left:440,behavior:'smooth'})">›</button>
+      </div>
     </div>
-
-    <details class="archive">
-      <summary>Archive — earlier Samsung work, grad school &amp; internship projects (12)</summary>
-      <ul>
-        <li><a href="portfolio_14.html">SSM Module Type 🔒</a><span>Samsung Techwin</span></li>
-        <li><a href="portfolio_15.html">Vertical Market Solution 🔒</a><span>Samsung Techwin</span></li>
-        <li><a href="portfolio_2.html">Opioid Overdose Prevention</a><span>UT Austin · UXPA 2018</span></li>
-        <li><a href="portfolio_3.html">Research for a Dual Screen Device</a><span>UT Austin · with Dell</span></li>
-        <li><a href="portfolio_10.html">Eye Tracking Experiment Research</a><span>UT Austin</span></li>
-        <li><a href="portfolio_9.html">Improving the 'Air' Main Page</a><span>TCEQ · UX Design Intern</span></li>
-        <li><a href="portfolio_4.html">Outfit App Research &amp; Design</a><span>UT Austin</span></li>
-        <li><a href="portfolio_5.html">Greenbud App Research &amp; Design</a><span>UT Austin</span></li>
-        <li><a href="portfolio_6.html">Designing Self Diagnosis Web</a><span>UT Austin</span></li>
-        <li><a href="portfolio_7.html">Redesigning I-School Website</a><span>UT Austin</span></li>
-        <li><a href="portfolio_8.html">HRC Exhibition AR/VR App</a><span>UT Austin</span></li>
-        <li><a href="portfolio_11.html">Redesigning CapMetro App</a><span>UT Austin</span></li>
-      </ul>
-    </details>
+    <div class="g-wrap">
+    <div class="g-strip" id="gstrip">
+      <a class="g-card" href="portfolio_20.html"><div class="g-thumb"><img src="images/pic20.webp" alt="" loading="lazy" decoding="async"></div><h3>C360/O360 AI Assistant <span class="lock-mini" title="Password protected">🔒</span></h3><p>Cisco · 2025</p></a>
+      <a class="g-card" href="portfolio_21.html"><div class="g-thumb"><img src="images/pic21.webp" alt="" loading="lazy" decoding="async"></div><h3>Security MFA Bypass Request <span class="lock-mini" title="Password protected">🔒</span></h3><p>Cisco · 2026</p></a>
+      <a class="g-card" href="portfolio_17.html"><div class="g-thumb"><img src="images/pic17.webp" alt="" loading="lazy" decoding="async"></div><h3>Next-Gen Renewals Console <span class="lock-mini" title="Password protected">🔒</span></h3><p>Cisco · 2023–2024</p></a>
+      <a class="g-card" href="portfolio_1.html"><div class="g-thumb"><img src="images/pic01.webp" alt="" loading="lazy" decoding="async"></div><h3>Trio 8300 Conference Phone <span class="lock-mini" title="Password protected">🔒</span></h3><p>Poly · Shipped 2019</p></a>
+      <a class="g-card" href="portfolio_13.html"><div class="g-thumb"><img src="images/pic13.webp" alt="" loading="lazy" decoding="async"></div><h3>Smart Security Manager <span class="lock-mini" title="Password protected">🔒</span></h3><p>Samsung Techwin</p></a>
+      <a class="g-card" href="portfolio_12.html"><div class="g-thumb"><img src="images/pic12.webp" alt="" loading="lazy" decoding="async"></div><h3>Wisent Toolbox Web/Mobile <span class="lock-mini" title="Password protected">🔒</span></h3><p>Samsung Techwin</p></a>
+      <div class="g-divider" aria-hidden="true"><span>Archive</span></div>
+      <a class="g-card g-arch" href="portfolio_14.html"><div class="g-thumb"><img src="images/pic14.webp" alt="" loading="lazy" decoding="async"></div><h3>SSM Module Type <span class="lock-mini" title="Password protected">🔒</span></h3><p>Samsung Techwin</p></a>
+      <a class="g-card g-arch" href="portfolio_15.html"><div class="g-thumb"><img src="images/pic15.webp" alt="" loading="lazy" decoding="async"></div><h3>Vertical Market Solution <span class="lock-mini" title="Password protected">🔒</span></h3><p>Samsung Techwin</p></a>
+      <a class="g-card g-arch" href="portfolio_2.html"><div class="g-thumb"><img src="images/pic02.webp" alt="" loading="lazy" decoding="async"></div><h3>Opioid Overdose Prevention</h3><p>UT Austin · UXPA 2018</p></a>
+      <a class="g-card g-arch" href="portfolio_3.html"><div class="g-thumb"><img src="images/pic03.webp" alt="" loading="lazy" decoding="async"></div><h3>Research for a Dual Screen Device</h3><p>UT Austin · with Dell</p></a>
+      <a class="g-card g-arch" href="portfolio_10.html"><div class="g-thumb"><img src="images/pic10.webp" alt="" loading="lazy" decoding="async"></div><h3>Eye Tracking Experiment Research</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_9.html"><div class="g-thumb"><img src="images/pic09.webp" alt="" loading="lazy" decoding="async"></div><h3>Improving the 'Air' Main Page</h3><p>TCEQ · Intern</p></a>
+      <a class="g-card g-arch" href="portfolio_4.html"><div class="g-thumb"><img src="images/pic04.webp" alt="" loading="lazy" decoding="async"></div><h3>Outfit App Research &amp; Design</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_5.html"><div class="g-thumb"><img src="images/pic05.webp" alt="" loading="lazy" decoding="async"></div><h3>Greenbud App Research &amp; Design</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_6.html"><div class="g-thumb"><img src="images/pic06.webp" alt="" loading="lazy" decoding="async"></div><h3>Designing Self Diagnosis Web</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_7.html"><div class="g-thumb"><img src="images/pic07.webp" alt="" loading="lazy" decoding="async"></div><h3>Redesigning I-School Website</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_8.html"><div class="g-thumb"><img src="images/pic08.webp" alt="" loading="lazy" decoding="async"></div><h3>HRC Exhibition AR/VR App</h3><p>UT Austin</p></a>
+      <a class="g-card g-arch" href="portfolio_11.html"><div class="g-thumb"><img src="images/pic11.webp" alt="" loading="lazy" decoding="async"></div><h3>Redesigning CapMetro App</h3><p>UT Austin</p></a>
+    </div>
+    </div>
   </section>
 
 </div>

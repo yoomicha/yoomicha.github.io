@@ -113,6 +113,27 @@
     .stat:nth-child(3){border-left:none;}
   }
 
+
+  /* Summary box (same format as Renewal Risk) */
+  .tldr{background:#f6f2fc; border:1px solid #e4dcf2; border-radius:12px; padding:22px 26px; margin:0 0 36px;}
+  .tldr dl{margin:0; display:grid; grid-template-columns:110px 1fr; gap:8px 16px;}
+  .tldr dt{font-weight:700; font-size:14.5px; color:var(--ink);}
+  .tldr dd{margin:0; font-size:15px; color:#374151;}
+  @media (max-width:600px){ .tldr dl{grid-template-columns:1fr; gap:2px;} .tldr dd{margin-bottom:10px;} }
+  .stat-row .stat .label{font-size:13.5px; letter-spacing:0; text-transform:none; line-height:1.4;}
+  /* Role block */
+  .meta-side p.eyebrow{margin:0 0 4px !important;}
+  .meta-side p:not(.eyebrow){color:var(--ink) !important; font-weight:500; margin:0 0 20px !important;}
+  .meta-side ul{margin:0 0 18px; padding-left:18px; color:var(--ink); font-size:14.5px; line-height:1.5;}
+  .meta-side li{margin-bottom:6px;}
+  .meta-side ul:last-child{margin-bottom:0;}
+  /* Where it landed */
+  .landed{list-style:none; padding:0; margin:0;}
+  .landed li{padding:14px 0; border-bottom:1px solid var(--rule);}
+  .landed li:first-child{padding-top:0;}
+  .landed li:last-child{border-bottom:none;}
+  .landed strong{display:block; color:var(--ink); margin-bottom:2px;}
+
   /* SECTION GENERAL */
   section{padding:64px 0;}
   section.tight{padding:40px 0;}
@@ -381,24 +402,32 @@
 
 <div class="wrap hero">
   <h1>Sales AI Assistant — From 30+ Tools to One AI Assistant</h1>
-  <p class="sub" style="max-width: none; width: 100%;">Sellers spend significant time hopping between 30+ tools to find customer and solution information. Starting from a fairly ambiguous goal — unify those scattered tools through a conversational AI to save users' time — I moved through rapid usability testing and prompt-guided chat design toward a mid/long-term proposal for a fully customized, dashboard-style AI experience.</p>
+  <p class="sub" style="max-width: none; width: 100%;">Sellers spent ~20% of their time searching across 30+ tools. I helped turn an ambiguous AI goal into 4 core use cases, designed the RFP canvas, and co-created a workspace vision beyond chat.</p>
+
+  <div class="tldr">
+    <dl>
+      <dt>Problem</dt><dd>Sellers spent ~20% of their time searching across 30+ tools.</dd>
+      <dt>What I did</dt><dd>Led brainstorming that helped turn 100+ AI ideas into 4 core use cases, designed the RFP canvas, and co-created a workspace vision beyond chat.</dd>
+      <dt>Result</dt><dd>Guided prompts were built into the product; the chat patterns were added to Cisco's Magnetic design system and design library; I shared the work with other AI design teams.</dd>
+    </dl>
+  </div>
 
   <div class="stat-row">
     <div class="stat">
-      <div class="num">$12B</div>
-      <div class="label">New Sale Revenue</div>
+      <div class="num">100+ → 4</div>
+      <div class="label">AI use cases focused into core use cases</div>
     </div>
     <div class="stat">
-      <div class="num">150,000+</div>
-      <div class="label">Annual New Sale Opportunities</div>
+      <div class="num">7</div>
+      <div class="label">Post-MVP features prototyped and tested</div>
     </div>
     <div class="stat">
-      <div class="num">20%&nbsp;↑</div>
-      <div class="label">Workflow Efficiency (Projected)</div>
+      <div class="num">~20%</div>
+      <div class="label">Of seller time spent searching (the problem)</div>
     </div>
     <div class="stat">
-      <div class="num">62,000+</div>
-      <div class="label">Channel Partners</div>
+      <div class="num">2</div>
+      <div class="label">Design systems updated (Magnetic + internal library)</div>
     </div>
   </div>
 
@@ -413,18 +442,29 @@
   <div class="meta-row">
     <div>
       <p class="eyebrow">Overview</p>
-      <p>The New Sales Console is Cisco's enterprise system for managing sales deals. Introducing AI here meant unifying 30+ scattered tools and fragmenting customer data into one place, so sellers could communicate with customers more efficiently.</p>
+      <p>The New Sales Console is Cisco's enterprise system for managing sales deals. Introducing AI here meant unifying 30+ scattered tools and fragmented customer data into one place, so sellers could communicate with customers more efficiently. The New Sales Console supports $12B in new sale revenue and 150,000+ opportunities a year.</p>
       <p style="margin-top:16px;">We identified pain points across the user's entire workflow and mapped them to features aligned with human-in-the-loop, human-on-the-loop, and human-off-the-loop use cases. Through rapid usability testing, we proposed a prompt-guided AI chatbot design as the short-term MVP, and a fully customized, dashboard-style AI experience as the mid/long-term vision. Cross-departmental collaboration was essential throughout this project.</p>
     </div>
-    <div class="meta-cols">
-      <div>
-        <p class="eyebrow">Role</p>
-        <p>Senior Product Designer</p>
-      </div>
-      <div>
-        <p class="eyebrow">Timeline</p>
-        <p>2024 Dec – 2025 Apr</p>
-      </div>
+    <div class="meta-side">
+      <p class="eyebrow">Role</p>
+      <p>Senior Product Designer</p>
+      <p class="eyebrow">Timeline</p>
+      <p>Dec 2024 – Apr 2025</p>
+      <p class="eyebrow">Worked with</p>
+      <p>Fellow designers, a UX researcher, PM, Sales Engineering, Business teams</p>
+      <p class="eyebrow">What I owned</p>
+      <ul>
+        <li>RFP generation and canvas editing: designed and prototyped the experience end to end</li>
+        <li>Rebuilt and updated the interactive prototypes to share the project with other AI design teams</li>
+        <li>Presented the project and shared insights with designers working on AI experiences across Cisco</li>
+      </ul>
+      <p class="eyebrow">What I contributed to</p>
+      <ul>
+        <li>Post-MVP prototypes and the mid/long-term workspace vision, built with fellow designers</li>
+        <li>"Art of the Possible" stakeholder workshop: co-facilitated, and designed and led the icebreaker and brainstorming sessions</li>
+        <li>Chat interface for the MVP, with the lead designer and the Magnetic design system team</li>
+        <li>RITE usability testing across 4 sprints</li>
+      </ul>
     </div>
   </div>
 </div>
@@ -440,7 +480,7 @@
     <div class="prose" style="flex: 1; margin-top: 0;">
       <p>Cisco sellers spend nearly 20% of their working time looking for customer and solution information across 30+ internal tools. The initial engineering POC aimed for an AI chat interface spanning 30+ tools inside Webex, with agentic orchestration across user, customer, solution, and enablement agents.</p>
       <p><strong>Design question (HMW):</strong> How might we unify fragmented customer data to enable sellers to communicate with customers more efficiently?</p>
-      <p><strong>My role:</strong> Collaborated with fellow designers to uncover use cases, helped facilitate workshops, and built interactive prototypes with future scalability in mind to share with the team.</p>
+      <p><strong>My role:</strong> I owned the RFP generation and canvas experience, and later rebuilt the interactive prototypes to share the project with other AI design teams. I co-created the workspace vision with fellow designers, led the icebreaker and brainstorming in our stakeholder workshop, and supported the chat MVP design and RITE testing.</p>
     </div>
 
     <div style="flex: 1;">
@@ -474,7 +514,7 @@
   </div>
 </div>
 
-  <p>Additionally, we conducted competitor analysis and the "Art of the Possible" stakeholder workshop to proactively identify business and engineering risks. This collaborative effort yielded 100+ AI use cases, which were subsequently categorized into 7 strategic themes. These insights laid a strong foundation and provided critical inspiration for our mid-to-long-term product proposals.</p>
+  <p>Additionally, we conducted competitor analysis and the "Art of the Possible" stakeholder workshop to proactively identify business and engineering risks. I designed and led the icebreaker and brainstorming sessions, which got PMs, engineers, and business stakeholders sharing ideas quickly and helped generate 100+ AI use cases. These use cases were then categorized into 7 strategic themes. These insights laid a strong foundation and provided critical inspiration for our mid-to-long-term product proposals.</p>
   
   <div class="compare-grid cols-2" style="display: flex; gap: 16px; align-items: stretch; height: 350px;">
     <div style="flex: 1;">
@@ -489,11 +529,11 @@
 
   <section>
     <p class="eyebrow">Solution — Short-term</p>
-    <h2 class="section-title">Shipping a foundational chat MVP in 4 sprints</h2>
+    <h2 class="section-title">Proposing a foundational chat MVP in 4 sprints</h2>
     <hr class="rule" />
     <div class="prose">
-      <p>Cisco's design system (Magnetic DS) happened to be exploring LLM components at the same time, so I partnered with that team to propose the foundational chat interface design.</p>
-      <p>Given a short timeline (4-sprint MVP), I adopted RITE (Rapid Iterative Testing &amp; Evaluation), running 30-minute sessions twice a week for iterative usability testing. 8 MVP features were tested: Salesforce CRM entry points, window view selection, prompt suggestions, chat history, response sources, response actions, document generation/download, and in-chat prompt/NBA buttons.</p>
+      <p>Cisco's design system (Magnetic DS) happened to be exploring LLM components at the same time, so our team partnered with the Magnetic design system team to propose the foundational chat interface design.</p>
+      <p>Given a short timeline (4-sprint MVP), we adopted RITE (Rapid Iterative Testing &amp; Evaluation), running 30-minute sessions twice a week for iterative usability testing. 8 MVP features were tested: Salesforce CRM entry points, window view selection, prompt suggestions, chat history, response sources, response actions, document generation/download, and in-chat prompt/NBA buttons.</p>
     </div>
   </section>
 
@@ -542,13 +582,24 @@
 </div>
 
   <section class="tight" style="padding-bottom:0;">
+    <p class="eyebrow">Where it landed</p>
+    <h2 class="section-title">What shipped and what carried forward</h2>
+    <hr class="rule" />
+    <ul class="landed">
+      <li><strong>In the product</strong>The full MVP didn't launch because of a re-org, but guided prompts were built.</li>
+      <li><strong>In the design system</strong>The chat patterns were added to the Magnetic design system and our internal design library, so other teams can reuse them.</li>
+      <li><strong>Across teams</strong>I rebuilt the interactive prototypes and presented the project to designers working on AI experiences, sharing what we learned about moving beyond chat.</li>
+    </ul>
+  </section>
+
+  <section class="tight" style="padding-bottom:0;">
     <p class="eyebrow">Final Thoughts</p>
     <h2 class="section-title">Turning ambiguity into an aligned, cross-functional proposal</h2>
     <hr class="rule" />
     <div class="prose">
-      <p>Because this project started from a place of real ambiguity, cross-functional collaboration — with fellow designers, researchers, PM, business, and engineering teams — was essential to defining a clear goal and proposing a concrete solution. A re-org meant the mid/long-term vision was never fully realized, but the journey to get there was genuinely valuable.</p>
+      <p>Because this project started from a place of real ambiguity, cross-functional collaboration — with fellow designers, researchers, PM, business, and engineering teams — was essential to defining a clear goal and proposing a concrete solution. A re-org meant the full MVP and the mid/long-term vision were never realized. But guided prompts shipped, the chat patterns became part of the design system, and the thinking became a foundation for other AI projects at Cisco.</p>
       <p>What I valued most was partnering closely with researchers to surface real user pain points, and running workshops with every stakeholder to build an innovative proposal everyone could align around. I later shared this experience and ideation process with other design teams, influencing other project teams as well.</p>
-      <p>I also experimented with using AI in the prototyping process. It wasn't yet able to execute fine-grained details exactly as directed, but it still saved a meaningful amount of time.</p>
+      <p>I also started using AI in prototyping here. That experiment led to my next project, where I built a full working prototype in code.</p>
     </div>
   </section>
 
