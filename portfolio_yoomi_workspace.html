@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="robots" content="noindex" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI Revenue Workspace — One Consistent Tool for Every Seller Role | Yoomi Cha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,11 +205,315 @@
   </div>
 </nav>
 
-<!-- The case study is encrypted. It is decrypted in the browser with the password
-     entered on portfolio_yoomi_workspace_password.html (kept for this tab only). -->
-<main id="protected-root" hidden></main>
-<div id="unlocking" class="unlocking" role="status">Unlocking…</div>
-<noscript><p class="unlocking">JavaScript is required to view this page.</p></noscript>
+<main id="protected-root">
+<div class="wrap hero">
+  <h1>AI Revenue Workspace — One Consistent Tool for Every Seller Role</h1>
+  <p class="sub">A side project that unifies New Sales, Renewals, Customer Success, and Leadership into a single AI-assisted workspace — with a consistent experience, specialized features for each role, and clear lines between where humans stay in the loop and where AI works on its own.</p>
+
+  <!-- PROTOTYPE: demo video, with a link to the live prototype below it -->
+  <div class="proto" role="region" aria-label="Working prototype">
+    <!-- DEMO VIDEO: plays on every device (muted, looping, inline on phones) -->
+    <div class="proto-media">
+      <video class="proto-video" src="images/files/RevenueWS/demo.mp4" poster="images/files/RevenueWS/demo-poster.webp"
+        width="1600" height="834" autoplay muted loop playsinline controls preload="metadata"
+        aria-label="Demo of the AI Revenue Workspace prototype: sign-in, onboarding, timeline, notes, notifications and settings">
+        <a href="images/files/RevenueWS/demo.mp4">Download the demo video</a>
+      </video>
+    </div>
+    <div class="proto-cta">
+      <div>
+        <p class="proto-title">Working prototype</p>
+        <p class="proto-desc">Built with React and TypeScript. Sign in with SSO, pick a role, and explore the views, notes and notifications. Anything you change stays in your browser.</p>
+      </div>
+      <a class="proto-btn" href="https://www.yoomicha.com/WSprototype/" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+
+
+
+  <div class="meta-row">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <p>This project picks up where my <a href="portfolio_18.html">Cisco Sales AI Assistant</a> work left off: a re-org meant its workspace vision was never built, so I built it myself. It combines what I wished I had done differently there with what I learned about trust in AI scores on <a href="portfolio_16.html">Renewal Risk 2.0</a>. The result is one tool for New Sales, Renewal Sellers, Customer Success, and the leaders who manage them.</p>
+      <p style="margin-top:16px;">Each role gets specialized features, but every role shares the same look, feel, and workflow. AI analyzes customers and products, drafts sales pitches and RFPs, and surfaces insights, while people stay in control of the decisions that matter.</p>
+      <p style="margin-top:16px;">I designed it in Figma and built a working prototype with Claude, React, and TypeScript.</p>
+    </div>
+    <div class="meta-cols">
+      <div>
+        <p class="eyebrow">Role</p>
+        <p>Product Designer — UX planning, UI design, and AI-assisted front-end build</p>
+      </div>
+      <div>
+        <p class="eyebrow">Tools</p>
+        <p>Figma, Claude, React, TypeScript</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="tight">
+    <p class="eyebrow">Problem</p>
+    <h2 class="section-title">Different consoles for different roles broke the workflow</h2>
+    <hr class="rule" />
+    <div class="prose">
+      <p>Each role worked in its own console, so there was no consistent, unified workflow. Deals, customer information, and context were lost every time work was handed from one role to another, and sellers jumped between separate tools for assets, customer data, deal history, CPQ, and RFPs.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Goal</h4>
+        <p>Propose one integrated tool for new sales, renewals, customer success, and the leaders who manage them. Role-specific features differ slightly, but the experience and tooling stay consistent.</p>
+      </div>
+      <div>
+        <h4>Target users</h4>
+        <ul>
+          <li>Account Managers (new sales)</li>
+          <li>Renewal Sellers</li>
+          <li>Customer Success</li>
+          <li>Leaders of each team</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <p class="eyebrow">Workflow</p>
+    <h2 class="section-title">Log in once, pick a role, land in the right place</h2>
+    <hr class="rule" />
+    <div class="grid4">
+      <div class="step"><span class="n">01</span><h4>Log in</h4><p>SSO auto-login or manual ID and password.</p></div>
+      <div class="step"><span class="n">02</span><h4>Select role</h4><p>The role decides the starting screen and how it can be customized.</p></div>
+      <div class="step"><span class="n">03</span><h4>Set access &amp; customize</h4><p>Permissions and layout preferences.</p></div>
+      <div class="step"><span class="n">04</span><h4>Role-based home</h4><p>The role is remembered; change it anytime in Settings.</p></div>
+    </div>
+    <div class="frame">
+      <!-- FIGMA: user flow / journey map -->
+      <img class="shot" src="images/files/RevenueWS/workflow.webp" alt="User journey: login, role confirmation, access control, then role-based home" width="2000" height="1125" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="tight">
+    <p class="eyebrow">Information Architecture</p>
+    <h2 class="section-title">One structure shared across roles</h2>
+    <hr class="rule" />
+    <div class="frame" style="margin-top:0;">
+      <!-- FIGMA: information architecture -->
+      <img class="shot" src="images/files/RevenueWS/ia.webp" alt="Information architecture: onboarding, home, projects, threads and profile menu" width="2000" height="1125" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="tight">
+    <p class="eyebrow">Ideation</p>
+    <h2 class="section-title">Visual management, priority, and consistency</h2>
+    <hr class="rule" />
+    <div class="prose">
+      <p>I focused on how to manage deals and projects visually and how to help sellers set priorities, while keeping the look and feel of the existing tools so the new workspace would feel familiar. Merging the separate role-based tools into one gave consistent usability across the whole product cycle. I also reviewed the design against WCAG so it can be used by everyone.</p>
+    </div>
+    <div class="grid3">
+      <div><h4>Visual priority</h4><p>Board and timeline views make it clear what to do first and how far along each item is.</p></div>
+      <div><h4>Familiar yet consistent</h4><p>The look and feel of existing tools is preserved while usability is unified.</p></div>
+      <div><h4>Accessible by default</h4><p>WCAG reviewed for both design and code, in light and dark mode.</p></div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:0;">
+    <p class="eyebrow">Design Points</p>
+    <h2 class="section-title">Ten decisions that shape the workspace</h2>
+  </section>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 1</p>
+      <h3>Login: two ways in, with a short explanation</h3>
+      <p>Users can sign in automatically with SSO or manually with an ID and password. A short description under each option explains what it does, so nobody has to guess which to choose.</p>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/login.webp" alt="Login screen with SSO and ID and password options" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 2</p>
+      <h3>Role selection decides the starting point</h3>
+      <p>Role is the most important choice in the whole flow. It determines the first screen and what can be customized. After the first login the role is remembered and can be changed in Settings. Layouts are also customizable.</p>
+      <div class="callout">
+        <div class="tag">Impact</div>
+        <p>Users make the choice once, then every login lands them straight in their own context.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/role.webp" alt="Role selection screen and the role-based home for a Sales Leader" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 3</p>
+      <h3>Account View: every role, one customer</h3>
+      <p>Customer Success used to live in a separate tool. Bringing it into the same workspace lets every role in the product cycle communicate and see the same customer with full transparency.</p>
+      <p>Sellers can contact customers directly from the AI analysis, and update and share follow-up notes and work notes, which saves time lost in handoffs. For customers, it feels like one consistent service.</p>
+      <div class="callout">
+        <div class="tag">Impact</div>
+        <p>Contacts for every role are organized in one place. That gives better visibility on every deal and helps keep connections with customers who might otherwise be lost when a deal is lost.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/account.webp" alt="Account view with customer list and account detail" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 4</p>
+      <h3>Board View: the whole work process at a glance</h3>
+      <p>A Kanban board shows each seller's workflow in one view: what has priority and how far each deal or project has progressed. A default workflow template is provided, and users can build their own to fit how they work.</p>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/board.webp" alt="Board view: Kanban of deals by stage with move-to-next-stage actions" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 5</p>
+      <h3>Timeline View: what needs attention first</h3>
+      <p>Seeing deal and project timelines together gives a visual cue for what to handle urgently. The timeline connects to the AI, so users can set up autonomous actions based on it. A calendar scheduling feature can be switched on or off, so meeting follow-ups can also be done in the tool.</p>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/timeline.webp" alt="Timeline view with the deal brief panel open" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 6</p>
+      <h3>Reporting: new for sellers and leaders</h3>
+      <p>Reporting didn't exist in the previous tools. Leaders get an at-a-glance view of attainment and can give advice, which widens their role. Individual sellers no longer spend time building separate reports, and a consistent template saves time on both sides.</p>
+      <p>Sellers stay motivated by tracking progress against goals. Incentives are visible in one place, so they can see how each deal or project contributes.</p>
+      <div class="callout">
+        <div class="tag">Impact</div>
+        <p>Clear goal setting, less report-building time for sellers, and one consolidated view of the team for leaders.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/reporting.webp" alt="Reporting view for leaders: KPIs, value by stage and forecast vs target" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 7</p>
+      <h3>Notes: one shared record for everyone on the deal</h3>
+      <p>Deal context used to live in personal notes, email, and chat, so each role saw a different version of the story. Notes now live on the deal itself. In any deal’s detail panel, next to Full brief and Ask AI, people can add a note and choose who it’s for.</p>
+      <p>Every note shows who wrote it, their role, the date and time, and who it’s addressed to, so a seller, a sales engineer, Customer Success, and a leader read the same context in the same format. Authors can edit or delete their own notes, and edits are marked. A Notes page collects the full history, with filters for notes left for me and notes I wrote.</p>
+      <div class="callout">
+        <div class="tag">Impact</div>
+        <p>Handoffs carry their context with them. The next person on the deal sees what was agreed, by whom, and when, without searching other tools.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/notes.webp" alt="Deal detail panel with Full brief, Ask AI and Add note, a note being written for two teammates, and earlier notes" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 8</p>
+      <h3>Notifications: know what changed without checking everything</h3>
+      <p>Shared notes only help if people know a new one arrived. A badge on the profile avatar and in the menu shows the unread count, and the Notifications page lists replies to notes and deal changes, such as a deal moving to Commit.</p>
+      <p>Opening a notification marks it as read and goes straight to the note or deal it’s about. Mark all as read clears the list in one step.</p>
+      <div class="callout">
+        <div class="tag">Impact</div>
+        <p>Sellers learn about updates on their deals as they happen, instead of discovering them in the next meeting.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/notifications.webp" alt="Notifications page with unread items, and the profile menu showing an unread badge" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 9</p>
+      <h3>Autonomous AI analysis, with Human-off-the-loop you can verify</h3>
+      <p>The AI provides insights for each deal and project, and a prompt-help feature lets users go deeper or look up extra information. The AI can also analyze products and prepare what a customer is likely to need, so sellers have material for their pitch.</p>
+      <div class="callout">
+        <div class="tag">Building trust</div>
+        <p>Even when the AI works on its own, people can review the results or check the underlying resources. That makes the analysis something sellers can trust.</p>
+      </div>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/ai-insights.webp" alt="AI insight panels and the prompt help quick actions" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <div class="finding">
+    <div>
+      <p class="kicker">Design Point 10</p>
+      <h3>Human-in-the-loop RFPs and sales pitches</h3>
+      <p>The AI drafts RFPs and sales pitches automatically, and a person reviews and finalizes them. Human involvement is built in at key points, finding a middle ground between fully autonomous and fully manual.</p>
+      <p>Scattered assets, customer information, deal history, CPQ, and RFPs are gathered in one place, so sellers don't need to jump between tools.</p>
+    </div>
+    <img class="shot" src="images/files/RevenueWS/hitl.webp" alt="AI-drafted RFP response open in the review editor" width="2000" height="1500" loading="lazy" decoding="async">
+  </div>
+
+  <section class="tight">
+    <p class="eyebrow">Human in the Loop</p>
+    <h2 class="section-title">Clearly separating where people stay involved</h2>
+    <hr class="rule" />
+    <div class="grid2" style="margin-top:0;">
+      <div class="loop-card">
+        <span class="pill">Human in the loop</span>
+        <h3>People review and finish</h3>
+        <p>For work such as RFPs and sales pitches, AI prepares the draft and a person steps in at key points to review and complete it.</p>
+      </div>
+      <div class="loop-card">
+        <span class="pill">Human off the loop</span>
+        <h3>AI runs, people can verify</h3>
+        <p>For autonomous analysis, AI works on its own, but results can be reviewed and traced to their resources, so the analysis can be trusted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <p class="eyebrow">Accessibility</p>
+    <h2 class="section-title">WCAG, reviewed in both design and code</h2>
+    <hr class="rule" />
+    <div class="prose">
+      <p>Every screen works in both light and dark mode, and I used the theme work to make accessibility a requirement rather than a final check. Colors are defined once as design tokens with a light and a dark value, so Figma and the React code share one palette. People switch themes from the profile menu, or let it follow their system setting.</p>
+      <p>I learned how to review WCAG from both a UX and a development perspective and checked contrast in both modes against WCAG AA, which asks for 4.5:1 for normal text. Body text, secondary text, and buttons pass in both themes, with body text at 14.9:1 in light and 13.3:1 in dark. Status colors were retuned for dark mode instead of reused, so the “at risk” red stays readable at 6.7:1, and the logo got a dark-mode version so its square doesn’t disappear on a dark background.</p>
+      <div class="callout">
+        <div class="tag">What the review caught</div>
+        <p>Small captions (3.2:1) and the light-mode amber label (4.47:1) fall just short of 4.5:1 and are queued for the next pass. Checking the built interface, not only the Figma file, is what surfaced them.</p>
+      </div>
+    </div>
+    <div class="frame">
+      <img class="shot" src="images/files/RevenueWS/theme.webp" alt="The same timeline screen shown half in light mode and half in dark mode" width="2000" height="1500" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="tight">
+    <p class="eyebrow">Branding</p>
+    <h2 class="section-title">Yoomi — an opening door</h2>
+    <hr class="rule" />
+    <div class="prose">
+      <p>The name and logo are based on the shapes of the Korean letters ㅇ and ㅁ from “yoomi.” The colors were chosen to feel trustworthy for an AI product while meeting WCAG, and I defined two variations, light mode and dark mode, and checked both against WCAG.</p>
+      <p>The intro interaction opens like a door at the last letter. Stepping through to see a bigger world represents taking in new information.</p>
+    </div>
+    <div class="grid2">
+      <img class="shot" src="images/files/RevenueWS/logo.webp" alt="Logo on light and dark backgrounds" width="2000" height="1333" loading="lazy" decoding="async">
+      <img class="shot" src="images/files/RevenueWS/colors.webp" alt="Light and dark color palettes with design tokens" width="2000" height="1333" loading="lazy" decoding="async">
+    </div>
+    <div class="frame">
+      <!-- intro interaction: logo gap animation -->
+      <img class="shot shot--anim" src="images/files/RevenueWS/intro.gif" alt="Logo intro animation" width="760" height="460" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <div class="band">
+    <h2>One tool, every role, same experience</h2>
+    <p>The goal wasn't just to merge consoles. It was to give people across the product cycle a shared view of the customer, with AI doing the heavy lifting and humans owning the decisions.</p>
+  </div>
+
+  <section class="tight" style="padding-bottom:0;">
+    <p class="eyebrow">What I Learned</p>
+    <h2 class="section-title">Direction stays human; execution scales with AI</h2>
+    <hr class="rule" />
+    <div class="prose">
+      <p>Using AI tools made it much faster to bring ideas to life. Most of my time went into UX planning: how to develop the idea, how to structure the information architecture, and which workflows to provide.</p>
+      <p>I didn't know how to code before this project, so I asked Claude to write the code. I ran it and studied just enough to know where to look when something broke.</p>
+      <p>Setting the goal and direction is the most important part of any project, and that is still the human's role. AI supported much of the execution, which let me finish in a short time.</p>
+      <p>Deep expertise in one field matters, but I also found that broad, shallow knowledge across many fields is a very useful skill when working with AI.</p>
+    </div>
+  </section>
+
+</div>
+</main>
 
 <nav class="proj-pager" aria-label="More projects">
   <a class="pp-prev" href="portfolio_18.html"><span class="pp-label">← Previous</span><span class="pp-title">Sales AI Assistant</span></a>
@@ -220,32 +523,6 @@
   <span>© 2026 Yoomi Cha</span>
   <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
 </footer>
-
-<script>
-(function(){
-  var PAYLOAD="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", ITER=250000;
-  var GATE='portfolio_yoomi_workspace_password.html';
-
-  function b64(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
-  async function decrypt(payload,password){
-    var raw=b64(payload), salt=raw.slice(0,16), iv=raw.slice(16,28), data=raw.slice(28);
-    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
-    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,data));
-  }
-  function toGate(){ location.replace(GATE); }
-  var pw=null; try{ pw=sessionStorage.getItem('yoomi_pw'); }catch(e){}
-  if(!pw || !window.crypto || !crypto.subtle){ toGate(); return; }
-  decrypt(PAYLOAD,pw).then(function(html){
-    var root=document.getElementById('protected-root');
-    root.innerHTML=html; root.hidden=false;
-    document.getElementById('unlocking').remove();
-    if(location.hash){ var t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }
-  }).catch(function(){ try{ sessionStorage.removeItem('yoomi_pw'); }catch(e){} toGate(); });
-})();
-</script>
-
-
 <!-- CONTACT DROPDOWN (opens from the top Contact button) -->
 <style>
   #yc-contact-dd{
