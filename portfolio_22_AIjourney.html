@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Sales Experience: Assistant to Workspace | Yoomi Cha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#15171c;
+    --muted:#6b7280;
+    --faint:#9aa1ab;
+    --rule:#e7e9ec;
+    --accent:#5b3fd1;
+    --accent-soft:#f1ecfa;
+    --navy:#3a2a5c;
+    --navy-2:#1a1030;
+    --radius:10px;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* NAV */
+  nav.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.site-nav .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px;
+  }
+  nav.site-nav .brand{
+    text-decoration:none; font-size:15px; font-weight:700; color:var(--ink);
+  }
+  nav.site-nav ul{
+    margin:0; padding:0;
+    display:flex; gap:28px; list-style:none;
+    align-items:center;
+  }
+  nav.site-nav a{
+    text-decoration:none; font-size:14px; font-weight:500; color:var(--muted);
+    transition:color .15s ease;
+  }
+  nav.site-nav a:hover{color:var(--ink);}
+
+  /* EYEBROW / LABELS */
+  .eyebrow{
+    font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--faint); margin:0 0 10px;
+  }
+
+  /* HERO */
+  .hero{padding-top:72px;}
+  .hero h1{
+    font-size:clamp(28px,4vw,40px);
+    font-weight:800; letter-spacing:-0.01em;
+    margin:0 0 14px; line-height:1.15;
+  }
+  .hero .sub{
+    color:var(--muted); font-size:17px; max-width:640px; margin:0 0 40px;
+  }
+
+  .hero-visual{
+    background:#f3f4f6;
+    border:1px solid var(--rule);
+    border-radius:16px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    margin-bottom:56px;
+  }
+  .hero-visual img, .hero-visual video{
+    width:100%; display:block; border-radius:6px;
+    box-shadow:0 12px 28px rgba(15,23,42,.10);
+  }
+
+  /* META ROW: overview / role / timeline */
+  .meta-row{
+    display:grid; grid-template-columns:1.6fr 1fr; gap:48px;
+    padding-bottom:56px;
+  }
+  .meta-row p{margin:0; color:var(--muted); font-size:15px;}
+  .meta-cols{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .meta-cols div p{color:var(--ink); font-weight:500; font-size:15px;}
+  @media (max-width:720px){ .meta-row{grid-template-columns:1fr; gap:28px;} }
+
+  /* SECTION GENERAL */
+  section{padding:64px 0;}
+  section.tight{padding:40px 0;}
+  h2.section-title{
+    font-size:26px; font-weight:800; letter-spacing:-0.01em; margin:0 0 14px;
+  }
+  .section-lede{color:var(--muted); font-size:16px; max-width:680px; margin:0 0 32px;}
+  .rule{border:none; border-top:1px solid var(--rule); margin:0;}
+
+  /* DARK BAND */
+  .band{
+    background:linear-gradient(160deg,var(--navy),var(--navy-2));
+    color:#fff; border-radius:16px; padding:56px 48px;
+    margin:56px 0;
+  }
+  .band h2{font-size:30px; font-weight:800; margin:0 0 10px;}
+  .band p{color:#d9cdee; max-width:560px; margin:0; font-size:15px;}
+
+  /* PARAGRAPH BLOCK */
+  .prose{max-width:680px; color:var(--ink); font-size:16px;}
+  .prose p{margin:0 0 20px;}
+  .prose p:last-child{margin-bottom:0;}
+  .prose ul{padding-left:20px; margin:0 0 20px;}
+  .prose li{margin-bottom:8px; color:var(--ink);}
+
+  /* FEEDBACK / QUOTE CALLOUT */
+  .callout{
+    border-left:2px solid var(--accent);
+    padding:4px 0 4px 20px; margin:28px 0;
+  }
+  .callout .tag{
+    font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:6px;
+  }
+  .callout p{margin:0; color:var(--muted); font-size:14.5px;}
+
+  /* IMAGE FRAME (wide, standalone) */
+  .frame{margin:40px 0;}
+  .frame img{width:100%; border-radius:10px; border:1px solid var(--rule); display:block;}
+  .frame .cap{font-size:13px; color:var(--faint); margin-top:10px;}
+
+  /* NEXT STEPS GRID (2 or 3 col) */
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:24px;}
+  .grid3 .card{border:1px solid var(--rule); border-radius:12px; padding:22px;}
+  .grid3 h4{font-size:15px; font-weight:700; margin:0 0 8px;}
+  .grid3 p{font-size:14px; color:var(--muted); margin:0;}
+  @media (max-width:800px){ .grid3{grid-template-columns:1fr;} }
+
+  footer{
+    border-top:1px solid var(--rule); margin-top:40px;
+    padding:32px 0 64px;
+    display:flex; justify-content:space-between; align-items:center;
+    color:var(--faint); font-size:13px;
+  }
+  footer .next{color:var(--accent); font-weight:600; text-decoration:none;}
+
+  .back-to-top{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    background:#fff;
+    border:1px solid var(--rule);
+    border-radius:999px;
+    padding:10px 16px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(15,23,42,.08);
+    z-index:60;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(8px);
+    transition:opacity .2s ease, transform .2s ease, border-color .15s ease;
+  }
+  .back-to-top.visible{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+  }
+  .back-to-top:hover{border-color:#d8dce1;}
+</style>
+
+<style>
+  /* ---------- Let's talk (shared) ---------- */
+  .lets-talk{max-width:1000px; margin:48px auto 0; padding:0 24px;}
+  .lets-talk .lt-card{
+    background:radial-gradient(ellipse at 20% 0%, #3a2a5c 0%, #1a1030 60%, #0d0818 100%);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px; padding:44px 40px; color:#fff; text-align:left;
+  }
+  .lets-talk h2{font-size:28px; font-weight:800; margin:0 0 8px; color:#fff; letter-spacing:-0.01em;}
+  .lets-talk p{margin:0 0 24px; color:#d9cdee; font-size:15px; max-width:560px;}
+  .lets-talk .lt-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .lets-talk .lt-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:600; text-decoration:none;
+    padding:11px 18px; border-radius:999px;
+    color:#fff; border:1px solid rgba(255,255,255,.3); background:transparent;
+  }
+  .lets-talk .lt-btn:hover{background:rgba(255,255,255,.1); border-color:#fff;}
+  .lets-talk .lt-btn.primary{background:#fff; color:#1a1030; border-color:#fff;}
+  .lets-talk .lt-btn.primary:hover{background:#ece6f7;}
+  .site-footer{
+    max-width:1000px; margin:0 auto; padding:28px 24px 56px;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    font-size:13px; color:#9aa1ab;
+  }
+  .site-footer a{color:inherit; text-decoration:none; border:none;}
+  .site-footer a:hover{text-decoration:underline;}
+</style>
+<style>
+  nav.site-nav a.nav-cta{color:var(--ink); font-weight:600; border:1px solid var(--rule); border-radius:999px; padding:6px 14px;}
+</style>
+<style>.lets-talk,.site-footer,.project-links{max-width:980px;}</style>
+<!-- PASSWORD GATE (shared password; one unlock opens every locked page in this tab) -->
+<style id="pw-hide">body > *:not(#pw-gate){display:none !important;}</style>
+<style>
+  #pw-gate{position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(ellipse at 30% 20%, #3a2a5c 0%, #1a1030 45%, #0d0818 100%); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+  #pw-gate .box{width:100%; max-width:380px; text-align:center; color:#fff;}
+  #pw-gate h2{font-size:22px; font-weight:800; margin:0 0 6px; line-height:1.3;}
+  #pw-gate p{font-size:14px; color:#d9cdee; margin:0 0 22px;}
+  #pw-gate form{display:flex; gap:8px;}
+  #pw-gate input{flex:1; min-width:0; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; font-size:15px; outline:none;}
+  #pw-gate input:focus{border-color:#fff;}
+  #pw-gate input::placeholder{color:#b8aed0;}
+  #pw-gate button{padding:12px 18px; border:none; border-radius:10px; background:#5b3fd1; color:#fff; font-size:15px; font-weight:600; cursor:pointer;}
+  #pw-gate .err{color:#ff9b9b; font-size:13px; margin-top:12px; min-height:18px;}
+  #pw-gate .links{margin-top:18px; font-size:13px; display:flex; justify-content:center; gap:18px;}
+  #pw-gate .links a{color:#a996c4; text-decoration:none;}
+  #pw-gate .links a:hover{color:#fff;}
+</style>
+<script>
+  var SITE_PASSWORD = "yoomi2026";
+  function siteUnlock(){
+    var h=document.getElementById('pw-hide'); if(h) h.remove();
+    var g=document.getElementById('pw-gate'); if(g) g.remove();
+  }
+  function siteCheck(e){
+    e.preventDefault();
+    var v=document.getElementById('pw-input').value.trim();
+    if(v===SITE_PASSWORD){ try{sessionStorage.setItem('yoomiUnlocked','1');}catch(_){} siteUnlock(); }
+    else { document.getElementById('pw-err').textContent='Incorrect password. Please try again.'; }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    try{ if(sessionStorage.getItem('yoomiUnlocked')==='1' || sessionStorage.getItem('moonUnlocked')==='1'){ siteUnlock(); return; } }catch(_){}
+    var i=document.getElementById('pw-input'); if(i) i.focus();
+  });
+</script>
+<style>
+  .proj-pager{max-width:980px; margin:56px auto 0; padding:0 24px; box-sizing:border-box;
+    display:grid; grid-template-columns:1fr 1fr; gap:16px; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+  .proj-pager a{display:block; padding:20px 22px; border:1px solid #e7e9ec; border-radius:12px; text-decoration:none; color:#15171c;
+    transition:border-color .15s ease, background .15s ease;}
+  .proj-pager a:hover{border-color:#c9b8ee; background:#f6f2fc;}
+  .proj-pager a:hover .pp-title{color:#5b3fd1;}
+  .proj-pager .pp-label{display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#9aa1ab; margin-bottom:4px;}
+  .proj-pager .pp-title{display:block; font-size:16px; font-weight:700; line-height:1.35;}
+  .proj-pager .pp-next{text-align:right; grid-column:2;}
+  @media (max-width:600px){ .proj-pager{grid-template-columns:1fr;} .proj-pager .pp-next{grid-column:1;} }
+</style>
+</head>
+<body id="top">
+<div id="pw-gate">
+  <div class="box">
+    <h2>🔒 AI Sales Experience: Assistant to Workspace</h2>
+    <p>This case study is password protected.</p>
+    <form onsubmit="siteCheck(event)">
+      <input id="pw-input" type="password" placeholder="Enter password" autocomplete="current-password" aria-label="Password" />
+      <button type="submit">View</button>
+    </form>
+    <div class="err" id="pw-err" role="alert"></div>
+    <div class="links">
+      <a href="work.html">← Back to Projects</a>
+      <a href="mailto:yoomi.g.cha@gmail.com">Request the password</a>
+    </div>
+  </div>
+</div>
+
+<nav id="nav" class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">Yoomi Cha</a>
+    <ul>
+      <li><a href="work.html">Projects</a></li>
+      <li><a href="resume.html">Résumé</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="nav-contact-item"><a href="#contact" class="nav-cta js-open-contact" aria-haspopup="true" aria-expanded="false" onclick="ycOpenMore(this); return false;"><span class="nav-contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  /* AI journey page only */
+  .path{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .path a{display:block; text-decoration:none; background:var(--accent-soft); border-radius:12px; padding:22px;}
+  .path a:hover h3{color:var(--accent);}
+  .path h3{font-size:18px; font-weight:800; margin:0 0 4px;}
+  .path p{margin:0; font-size:15px; font-weight:600;}
+  .path span{display:block; margin-top:14px; font-size:14px; color:var(--muted);}
+  .nums{display:flex; flex-wrap:wrap; gap:24px 64px; margin:0 0 28px;}
+  .nums b{display:block; font-size:clamp(44px,7vw,68px); line-height:1.05; font-weight:800; letter-spacing:-.03em; color:var(--accent);}
+  .nums span{font-size:15px; color:var(--muted);}
+  .grid3 .loop{display:flex; align-items:center; justify-content:center; gap:10px; height:96px; margin-bottom:16px;}
+  .loop i{display:block; flex:none; width:36px; height:36px; background:var(--accent);}
+  .loop i.p{background:#ec6f5b; border-radius:50%;}
+  .loop i.up{position:relative; top:-26px;} .loop i.far{width:24px; height:24px; margin-left:28px; position:relative; top:24px;}
+  .grid3 ul{margin:0; padding-left:18px; font-size:14px; color:var(--muted);} .grid3 li{margin-bottom:6px;}
+  .flow{display:grid; gap:12px; margin-top:8px;}
+  .flow > div{display:grid; grid-template-columns:96px minmax(0,1fr); gap:14px; align-items:center;}
+  .flow strong{font-size:15px;}
+  .steps{display:flex; gap:4px;}
+  .steps span{flex:1; background:#eef0f3; font-size:14px; font-weight:600; padding:15px 24px 15px 16px; clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%);}
+  .steps .from{flex:2;} .steps .end{clip-path:none;} .steps .now{flex:2; clip-path:none; background:var(--accent); color:#fff;}
+  .mock{border:1px solid var(--rule); border-radius:12px; overflow:hidden; box-shadow:0 12px 28px rgba(15,23,42,.10);}
+  .mock .top{background:var(--navy-2); color:#fff; font-size:14px; font-weight:600; padding:12px 20px;}
+  .mock .in{padding:22px 20px;}
+  .mock h3{font-size:19px; margin:0 0 14px;}
+  .mock .row{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; font-size:15px; font-weight:600;}
+  .mock .row > div{background:var(--accent-soft); padding:13px 16px;} .mock .row > div + div{background:#fdebe7;}
+  .mock .row.h > div{background:none; padding:0; font-size:14px; color:var(--muted);}
+  .mock small{display:block; font-size:13px; font-weight:400; color:#565d6b;}
+  .mock .act{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .mock .act span{border:1px solid #c9ccd3; border-radius:6px; padding:7px 13px; font-size:13px; font-weight:600;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;}
+  .grid2 .card{border:1px solid var(--rule); border-radius:12px; padding:22px;}
+  .grid2 h4{font-size:15px; font-weight:700; margin:0 0 10px;} .grid2 ul{margin:0; padding-left:18px; font-size:15px;} .grid2 li{margin-bottom:8px;}
+  .grid2 .frame{margin:0;}
+  .chapter{padding-top:72px;}
+  .chapter h2.section-title{font-size:clamp(26px,3.6vw,34px); line-height:1.18; max-width:760px;}
+  .more{color:var(--accent); font-weight:600; font-size:15px; text-decoration:none;} .more:hover{text-decoration:underline;}
+  h3.sub-title{font-size:20px; font-weight:700; margin:0 0 10px;}
+  @media (max-width:720px){
+    .path,.grid2{grid-template-columns:1fr;} .flow > div{grid-template-columns:1fr; gap:6px;}
+    .steps{flex-direction:column;} .steps span{clip-path:none; flex:none !important; padding:13px 16px;}
+    .band{padding:40px 24px;}
+  }
+</style>
+
+<div class="wrap hero">
+  <h1>From an AI Assistant to One Workspace for Every Seller</h1>
+  <p class="sub">Three connected projects. I learned how people and AI should share work, applied it to a tool for renewal managers, then designed and built a workspace that brings every seller role together.</p>
+
+  <div class="hero-visual">
+    <img src="images/files/RevenueWS/ai-insights.webp" alt="AI Revenue Workspace home with a deal timeline, AI insights and quick actions" />
+  </div>
+
+  <div class="meta-row">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <p>Sellers were losing time looking for information across too many tools. I worked on that problem three times: first as a contributor on a design team, then as the lead designer on a renewals prototype, and finally on my own, as a side project I designed and built in code.</p>
+    </div>
+    <div class="meta-cols">
+      <div>
+        <p class="eyebrow">Role</p>
+        <p>Senior Product Designer</p>
+      </div>
+      <div>
+        <p class="eyebrow">Timeline</p>
+        <p>Cisco, Dec 2024 to Aug 2025, then a side project</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="path">
+    <a href="#explore"><h3>Explore</h3><p>New Sales AI Assistant</p><span>Contributor on a design team</span></a>
+    <a href="#apply"><h3>Apply</h3><p>AI-Powered Customer 360</p><span>Lead designer, from scope to user feedback</span></a>
+    <a href="#expand"><h3>Expand</h3><p>AI Revenue Workspace</p><span>Self-initiated, designed and built end to end</span></a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <p class="eyebrow">The shared problem</p>
+    <h2 class="section-title">Sellers spent their time looking for information</h2>
+    <div class="nums">
+      <div><b>30+</b><span>internal tools to search</span></div>
+      <div><b>~20%</b><span>of working time spent searching</span></div>
+    </div>
+    <div class="prose"><p>This came up first in new sales. Renewal managers described the same thing: gathering customer data from several sources, then summarizing it by hand.</p></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- EXPLORE -->
+  <section class="chapter" id="explore">
+    <p class="eyebrow">Explore: New Sales AI Assistant</p>
+    <h2 class="section-title">Learning where AI should stop and people should step in</h2>
+    <p class="section-lede">The project began with a vague request to use AI in sales. The team mapped user journeys, ran an Art of the Possible workshop with stakeholders, and split the work into a short-term release and a long-term vision.</p>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="loop" role="img" aria-label="A person between two AI steps"><i></i><i class="p"></i><i></i></div>
+        <h4>Human in the loop</h4>
+        <p>AI drafts, and a person reviews and approves. RFP proposals work this way.</p>
+      </div>
+      <div class="card">
+        <div class="loop" role="img" aria-label="A person above two AI steps"><i></i><i class="p up"></i><i></i></div>
+        <h4>Human on the loop</h4>
+        <p>AI works ahead, and a person watches and steps in when needed.</p>
+      </div>
+      <div class="card">
+        <div class="loop" role="img" aria-label="A person apart from two AI steps"><i></i><i></i><i class="p far"></i></div>
+        <h4>Human off the loop</h4>
+        <p>AI runs on its own, and people can check the result.</p>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <div class="card"><h4>What I learned</h4><ul><li>Turning unclear requirements into a direction</li><li>Finding pain points in user journeys</li><li>Aligning stakeholders on a goal</li><li>Improving a prototype through quick usability tests</li></ul></div>
+      <div class="card"><h4>What I made</h4><ul><li>RFP canvas to review, edit and approve AI drafts</li><li>Interactive prototype in Figma Make</li><li>Competitive research</li></ul></div>
+      <div class="card"><h4>What we made together</h4><ul><li>Long-term vision</li><li>Short-term prompt design ideas</li></ul></div>
+    </div>
+
+    <div class="callout">
+      <div class="tag">Outcome</div>
+      <p>Only the short-term prompt design was delivered, as guided prompts in the product. A re-org stopped the rest, including the long-term vision. I later presented the prototype to other design teams as an example of an AI experience.</p>
+    </div>
+    <a class="more" href="portfolio_18.html">See the Sales AI Assistant project →</a>
+  </section>
+
+  <hr class="rule">
+
+  <!-- APPLY -->
+  <section class="chapter" id="apply">
+    <p class="eyebrow">Apply: Renewals C360/O360</p>
+    <h2 class="section-title">AI-Powered Customer 360: Insights Renewal Managers Can Verify</h2>
+    <p class="section-lede">The Renewals Console already had a chatbot-style AI proof of concept. Renewal managers needed more than a place to type questions. They needed the customer’s situation in one view, with a way to verify it.</p>
+    <div class="prose">
+      <p><strong>My role.</strong> I led the project as the main designer. I proposed the scope, designed and built the prototype, and created the presentation. I also planned the feedback sessions with a researcher and ran them myself.</p>
+    </div>
+    <div class="callout">
+      <div class="tag">Renewal manager</div>
+      <p style="font-size:18px; color:var(--ink);">“I must do a lot of research on my customer, so I engage informed and with confidence.”</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <h3 class="sub-title">I narrowed the scope to one at-a-glance view</h3>
+    <p class="section-lede">The idea came from interviews with influential users and from what we saw in new sales. Replacing every tool was not realistic. Bringing the key information together was.</p>
+    <div class="flow">
+      <div><strong>Before</strong><div class="steps"><span class="from">Renewals Console or Console home</span><span>Pick a customer</span><span class="end">Customer 360</span></div></div>
+      <div><strong>Proposed</strong><div class="steps"><span class="from">Either console</span><span class="now">AI Assistant with Customer 360 built in</span></div></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <h3 class="sub-title">Each insight sits beside its evidence</h3>
+    <p class="section-lede">AI can get things wrong, so I didn’t want people to accept a summary on faith. They can compare the analysis with its source, open the original, and choose what to do.</p>
+    <!-- To use a real screen, replace the .mock block with: <img src="images/files/YOUR_FOLDER/YOUR_IMAGE.webp" alt="..."> -->
+    <div class="frame" style="margin:0;">
+      <div class="mock">
+        <div class="top">AI Assistant</div>
+        <div class="in">
+          <h3>Sample Customer</h3>
+          <div class="row h"><div>Analysis</div><div>Evidence</div></div>
+          <div class="row"><div>Renewal risk is medium</div><div>Contract dates<small>Open in Renewals Console</small></div></div>
+          <div class="row"><div>Adoption is growing slowly</div><div>Product usage<small>Open adoption report</small></div></div>
+          <div class="row"><div>Customer sentiment is mixed</div><div>Support cases<small>Open in CRM</small></div></div>
+          <div class="act"><span>Meet the team</span><span>Mitigation plan</span><span>Find a document</span></div>
+        </div>
+      </div>
+      <div class="cap" style="color:var(--muted);">Simplified recreation with sample data, not the original screen</div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <h3 class="sub-title">User feedback shaped the design midway</h3>
+    <p class="section-lede" style="margin-bottom:0;">The timeline was short, so a researcher and I prepared quick sessions, and I ran them with two to three users while the design was still in progress. It was a small sample, but enough to guide the next version.</p>
+    <div class="grid2">
+      <div class="card"><h4>What users told me</h4><ul><li>The customer snapshot was useful</li><li>They wanted to take in even more at a glance</li><li>Assets were hard to see, because they sat one click deeper</li></ul></div>
+      <div class="card" style="background:var(--accent-soft); border-color:var(--accent-soft);"><h4>What I changed</h4><ul><li>Simplified the layout so it was easier to scan</li><li>Removed the extra step by organizing the listing around assets</li><li>Added Opportunity 360 (O360) to the original Customer 360 (C360)</li></ul></div>
+    </div>
+  </section>
+
+  <section class="tight" style="padding-bottom:64px;">
+    <h3 class="sub-title">The trade-off: one view, but still separate tools</h3>
+    <div class="prose">
+      <p>The evidence links opened the original tools, and each one looked different. I kept the existing design style and added custom components only where they were needed, but I couldn’t make the whole experience feel like one product.</p>
+      <p>This was presented as a prototype in August 2025. The question it left open, consistency, led to my next project.</p>
+    </div>
+    <p style="margin:24px 0 0;"><a class="more" href="portfolio_20.html">See the C360/O360 project →</a></p>
+  </section>
+
+  <hr class="rule">
+
+  <!-- EXPAND -->
+  <section class="chapter" id="expand">
+    <p class="eyebrow">Expand: AI Revenue Workspace</p>
+    <h2 class="section-title">One workspace for new sales, renewals and their leaders</h2>
+    <p class="section-lede">This is my own side project. The re-org meant our team’s workspace vision was never built, so I took the idea further: I joined the separate consoles into one tool and built it in code.</p>
+
+    <h3 class="sub-title">It suggests your role when you sign in</h3>
+    <div class="prose"><p>The workspace detects a role from the company directory and asks the person to confirm it. Home, insights and quick actions then change to match.</p></div>
+    <div class="frame" style="margin-top:24px;">
+      <img loading="lazy" decoding="async" src="images/files/RevenueWS/role.webp" alt="Role confirmation screen with Account Manager detected, and the Sales Leader home" />
+    </div>
+  </section>
+
+  <section class="tight">
+    <h3 class="sub-title">The layout changes, but the tool stays the same</h3>
+    <div class="prose"><p>Sellers see their deals by stage and what to do next. Leaders see the forecast against target. Navigation, components and workflow are shared, so nobody has to learn a second tool.</p></div>
+    <div class="grid2">
+      <div class="frame"><img loading="lazy" decoding="async" src="images/files/RevenueWS/board.webp" alt="Board view for a seller with deals grouped by stage" /><div class="cap" style="color:var(--muted);">Seller: board view</div></div>
+      <div class="frame"><img loading="lazy" decoding="async" src="images/files/RevenueWS/reporting.webp" alt="Report view for a sales leader with forecast, value by stage and open items" /><div class="cap" style="color:var(--muted);">Sales leader: report view</div></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <h3 class="sub-title">AI drafts the RFP, and a person finishes it</h3>
+    <div class="prose"><p>This brings together both earlier projects. The seller can rewrite, shorten or regenerate the answer, as in the RFP canvas. Its sources sit right under the draft, the same idea I used in Customer 360.</p></div>
+    <div class="frame" style="margin-top:24px;">
+      <img loading="lazy" decoding="async" src="images/files/RevenueWS/hitl.webp" alt="RFP response editor with an AI draft, editing suggestions, sources and a confidence rating" />
+    </div>
+    <div class="grid3">
+      <div class="card"><h4>Design</h4><p>Figma</p></div>
+      <div class="card"><h4>Build</h4><p>Working prototype in React and TypeScript, built with Claude</p></div>
+      <div class="card"><h4>Accessibility</h4><p>Reviewed against WCAG in light and dark mode</p></div>
+    </div>
+    <p style="margin:28px 0 0;"><a class="more" href="portfolio_yoomi_workspace.html">See the full workspace project →</a></p>
+  </section>
+
+  <div class="band">
+    <h2>AI prepares. People decide.</h2>
+    <p>I started by learning which work needs a person. Then I learned that people need evidence to decide well. The workspace taught me that both only help when the experience stays the same from one role to the next.</p>
+  </div>
+
+</div>
+
+<nav class="proj-pager" aria-label="More projects">
+  <a class="pp-prev" href="portfolio_16.html"><span class="pp-label">← Previous</span><span class="pp-title">Renewal Risk 2.0</span></a>
+  <a class="pp-next" href="portfolio_yoomi_workspace.html"><span class="pp-label">Next →</span><span class="pp-title">AI Revenue Workspace</span></a>
+</nav>
+<footer class="site-footer">
+  <span>© 2026 Yoomi Cha</span>
+  <a href="mailto:yoomi.g.cha@gmail.com">yoomi.g.cha@gmail.com</a>
+</footer>
+
+
+
+
+
+<!-- CONTACT DROPDOWN (opens from the top Contact button) -->
+<style>
+  #yc-contact-dd{
+    position:fixed; z-index:10001; display:none; min-width:240px;
+    background:#fff; border:1px solid #e4dcf2; border-radius:12px; padding:6px;
+    box-shadow:0 16px 40px rgba(26,16,48,.22);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  #yc-contact-dd.open{display:block;}
+  #yc-contact-dd a{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px;
+    font-size:14px; font-weight:600; color:#15171c; text-decoration:none; border:none;
+  }
+  #yc-contact-dd a:hover{background:#f6f2fc; color:#5b3fd1;}
+  #yc-contact-dd a .sub{margin-left:auto; font-size:12px; font-weight:500; color:#9aa1ab;}
+  #yc-contact-dd a:hover .sub{color:#7a6a96;}
+  #yc-contact-dd .ico{width:18px; text-align:center; color:#5b3fd1;}
+  .nav-contact-ico{display:inline-flex; align-items:center; gap:6px;}
+  .nav-contact-ico svg{flex:none;}
+  .js-open-contact .caret{font-size:10px; margin-left:2px; opacity:.8; transition:transform .15s ease;}
+  .js-open-contact[aria-expanded="true"] .caret{transform:rotate(180deg);}
+  .site-footer{margin-top:40px;}
+</style>
+<div id="yc-contact-dd" role="menu" aria-label="Contact Yoomi">
+  <a role="menuitem" href="mailto:yoomi.g.cha@gmail.com"><span class="ico">✉</span>Email<span class="sub">yoomi.g.cha@gmail.com</span></a>
+  <a role="menuitem" href="https://www.linkedin.com/in/yoomi-cha-512851137/" target="_blank" rel="noopener"><span class="ico">in</span>LinkedIn<span class="sub">↗</span></a>
+  <a role="menuitem" href="images/docs/YoomiCha_Resume_2026_updated.pdf" target="_blank" rel="noopener"><span class="ico">↓</span>Résumé<span class="sub">PDF</span></a>
+</div>
+<script>
+  (function(){
+    var dd=document.getElementById('yc-contact-dd'), btn=null;
+    function place(){
+      var r=btn.getBoundingClientRect(), w=dd.offsetWidth;
+      var left=Math.min(r.right-w, window.innerWidth-w-12); left=Math.max(12,left);
+      dd.style.left=left+'px'; dd.style.top=(r.bottom+8)+'px';
+    }
+    window.ycToggleMore=function(force, el){
+      btn = el || btn || document.querySelector('.js-open-contact');
+      var open=(typeof force==='boolean')?force:!dd.classList.contains('open');
+      if(open){ dd.classList.add('open'); place(); } else { dd.classList.remove('open'); }
+      document.querySelectorAll('.js-open-contact').forEach(function(b){ b.setAttribute('aria-expanded', open?'true':'false'); });
+    };
+    window.ycOpenMore=function(el){ var isOpen=dd.classList.contains('open'); ycToggleMore(!isOpen, el); };
+    document.addEventListener('click', function(e){
+      if(!dd.contains(e.target) && !(e.target.closest && e.target.closest('.js-open-contact'))) ycToggleMore(false);
+    });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') ycToggleMore(false); });
+    window.addEventListener('scroll', function(){ if(dd.classList.contains('open')) place(); }, {passive:true});
+    window.addEventListener('resize', function(){ if(dd.classList.contains('open')) place(); });
+  })();
+</script>
+
+<!-- BACK TO TOP (all pages) -->
+<style>
+  #yc-top{position:fixed; right:24px; bottom:24px; z-index:9998; width:44px; height:44px; border-radius:999px;
+    background:#fff; color:#3a2a5c; border:1px solid #e4dcf2; box-shadow:0 8px 24px rgba(26,16,48,.16);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+    opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .2s ease, transform .2s ease, background .15s ease;}
+  #yc-top.visible{opacity:1; visibility:visible; transform:translateY(0);}
+  #yc-top:hover{background:#3a2a5c; color:#fff; border-color:#3a2a5c;}
+</style>
+<button id="yc-top" type="button" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+<script>
+  (function(){ var t=document.getElementById('yc-top');
+    function u(){ t.classList.toggle('visible', window.scrollY > 400); }
+    window.addEventListener('scroll', u, {passive:true}); u(); })();
+</script>
+
+<!-- NAV + PAGER STYLE (all pages) -->
+<style>
+  /* Contact button: centered text, same font/size/weight as Projects · Résumé · About */
+  .js-open-contact{display:inline-flex !important; align-items:center; justify-content:center;
+    height:34px; padding:0 14px !important; box-sizing:border-box; line-height:1 !important;
+    font-size:14px !important; font-weight:600 !important; border-bottom-width:1px;}
+  .js-open-contact .nav-contact-ico{line-height:1; gap:6px;}
+  .site-header .sh-nav a:not(.sh-cta){padding-top:4px;}
+
+  /* Case-study top bar: dark purple, text styled like the landing page */
+  nav.site-nav{background:rgba(26,16,48,.96) !important; border-bottom:1px solid rgba(255,255,255,.08) !important;}
+  nav.site-nav .brand{color:#fff !important;}
+  nav.site-nav a{font-size:14px; font-weight:600 !important; color:#a996c4 !important;}
+  nav.site-nav a:hover{color:#fff !important;}
+  nav.site-nav a.nav-cta{color:#fff !important; border:1px solid rgba(255,255,255,.35) !important;}
+  nav.site-nav a.nav-cta:hover{background:rgba(255,255,255,.1);}
+
+  /* Previous / Next: no outline, hover changes the text only */
+  .proj-pager a{border:none !important; background:none !important; padding:12px 0 !important;}
+  .proj-pager a:hover .pp-title, .proj-pager a:hover .pp-label{color:#5b3fd1;}
+</style>
+
+<!-- HEADER LAYOUT (all pages) -->
+<style>
+  /* Projects / Résumé / About: compact header that stays on top while scrolling */
+  .site-header{position:sticky !important; top:0; z-index:50;}
+  .site-header .sh-inner{padding-top:14px; padding-bottom:14px;}
+
+
+  /* Phones: Contact becomes an envelope icon so the whole menu fits on one line */
+  @media (max-width:600px){
+    nav.site-nav .nav-inner{padding:0 16px !important;}
+    nav.site-nav ul{gap:16px !important;}
+    nav.site-nav .brand{white-space:nowrap;}
+    .js-open-contact{width:34px; padding:0 !important; justify-content:center;}
+    .js-open-contact .nav-contact-ico{gap:0; font-size:0;}
+    .js-open-contact .nav-contact-ico svg{width:16px; height:16px;}
+    .site-header .sh-nav, .hero-top nav{gap:18px !important;}
+  }
+</style>
+</body>
+</html>
