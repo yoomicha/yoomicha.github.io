@@ -336,8 +336,12 @@
   .chapter h2.section-title{font-size:clamp(26px,3.6vw,34px); line-height:1.18; max-width:760px;}
   .more{color:var(--accent); font-weight:600; font-size:15px; text-decoration:none;} .more:hover{text-decoration:underline;}
   h3.sub-title{font-size:20px; font-weight:700; margin:0 0 10px;}
+  .stack{display:grid; gap:16px; margin-top:24px;}
+  .stack .row-card{display:grid; grid-template-columns:200px minmax(0,1fr); gap:20px; border:1px solid var(--rule); border-radius:12px; padding:22px 28px;}
+  .stack h4{font-size:15px; font-weight:700; margin:0;}
+  .stack ul{margin:0; padding-left:18px; font-size:15px; color:var(--muted);} .stack li{margin-bottom:6px;} .stack li:last-child{margin-bottom:0;}
   @media (max-width:720px){
-    .path,.grid2{grid-template-columns:1fr;} .flow > div{grid-template-columns:1fr; gap:6px;}
+    .path,.grid2{grid-template-columns:1fr;} .stack .row-card{grid-template-columns:1fr; gap:10px;} .flow > div{grid-template-columns:1fr; gap:6px;}
     .steps{flex-direction:column;} .steps span{clip-path:none; flex:none !important; padding:13px 16px;}
     .band{padding:40px 24px;}
   }
@@ -413,10 +417,10 @@
       </div>
     </div>
 
-    <div class="grid3">
-      <div class="card"><h4>What I learned</h4><ul><li>Turning unclear requirements into a direction</li><li>Finding pain points in user journeys</li><li>Aligning stakeholders on a goal</li><li>Improving a prototype through quick usability tests</li></ul></div>
-      <div class="card"><h4>What I made</h4><ul><li>RFP canvas to review, edit and approve AI drafts</li><li>Interactive prototype in Figma Make</li><li>Competitive research</li></ul></div>
-      <div class="card"><h4>What we made together</h4><ul><li>Long-term vision</li><li>Short-term prompt design ideas</li></ul></div>
+    <div class="stack">
+      <div class="row-card"><h4>What I made</h4><ul><li>Competitive research</li><li>RFP proposal prototype: AI drafts the Q&amp;A; people review, edit and approve</li><li>Long-term interactive prototype in Figma Make</li></ul></div>
+      <div class="row-card"><h4>What we made together</h4><ul><li>Long-term vision ideation</li><li>Short-term prompt design ideas</li><li>“Art of the Possible” workshop</li><li>A presentation deck, shared with other design teams as an AI case study</li></ul></div>
+      <div class="row-card"><h4>What I learned</h4><ul><li>Turning unclear requirements into a direction</li><li>Finding pain points in user journeys</li><li>Aligning stakeholders on a goal</li><li>Improving a prototype through quick usability tests</li></ul></div>
     </div>
 
     <div class="callout">
